@@ -1,0 +1,2782 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="tanah">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNGKAI — UMKM Nang Gagah, Kebanggaan Amuntai</title>
+  <meta name="description" content="UNGKAI (UMKM Nang Gagah, Kebanggaan Amuntai) adalah komunitas yang diinisiasi oleh Hafiz, Sa'id, dan Riady. Berfokus pada forum diskusi dan bertukar ide, pembuatan video profil UMKM/pengrajin, serta promosi melalui komunitas." />
+
+  <!-- Tipografi Editorial: Instrument Serif + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js untuk efek suara taktil opsional (tanpa URL audio eksternal) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- Lenis Smooth Scroll + GSAP & ScrollTrigger untuk koreografi scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Konfigurasi Tema Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          screens: {
+            xs: '420px'
+          },
+          colors: {
+            basalt: 'rgb(var(--c-basalt) / <alpha-value>)',
+            obsidian: 'rgb(var(--c-obsidian) / <alpha-value>)',
+            charcoal: 'rgb(var(--c-charcoal) / <alpha-value>)',
+            limestone: 'rgb(var(--c-limestone) / <alpha-value>)',
+            chalk: 'rgb(var(--c-chalk) / <alpha-value>)',
+            stoneInk: 'rgb(var(--c-stoneInk) / <alpha-value>)',
+            ash: 'rgb(var(--c-ash) / <alpha-value>)',
+            clay: 'rgb(var(--c-clay) / <alpha-value>)',
+            kiln: 'rgb(var(--c-kiln) / <alpha-value>)',
+            kilnDeep: 'rgb(var(--c-kilnDeep) / <alpha-value>)'
+          },
+          fontFamily: {
+            serif: ['var(--display)', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Gaya Kustom Editorial: Lenis, Tekstur 16mm Grain, Transisi, Marquee, Kursor Dua Lapis & Strip 35mm -->
+  <style>
+    :root {
+      --basalt: rgb(var(--c-basalt));
+      --obsidian: rgb(var(--c-obsidian));
+      --limestone: rgb(var(--c-limestone));
+      --kiln: rgb(var(--c-kiln));
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    html {
+      background-color: var(--basalt);
+      color: var(--limestone);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Gunakan overflow-x: clip agar position: sticky bekerja optimal di semua browser */
+    body {
+      background-color: var(--basalt);
+      color: var(--limestone);
+      overflow-x: clip;
+      min-height: 100svh;
+    }
+
+    /* Integrasi resmi Lenis */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+    .lenis.lenis-stopped { overflow: hidden; }
+
+    ::selection {
+      background-color: var(--kiln);
+      color: var(--limestone);
+    }
+
+    /* Utilitas sembunyikan scrollbar horizontal di filter mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Overlay tekstur grain film seluloid halus */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 200px 200px;
+    }
+
+    /* Indikator progres gulir di tepi atas */
+    #scroll-progress {
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    /* Garis rambut editorial */
+    .hairline-dark { border-color: rgb(var(--c-limestone) / 0.14); }
+    .hairline-light { border-color: rgb(var(--c-stoneInk) / 0.15); }
+
+    /* Animasi reveal masking tipografi hero */
+    .mask-line {
+      overflow: hidden;
+      display: block;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+    .mask-line > .reveal-inner {
+      display: inline-block;
+      transform: translateY(108%);
+      opacity: 0;
+      transition: transform 1.05s var(--ease-expo), opacity 0.85s var(--ease-expo);
+    }
+    .is-revealed .mask-line > .reveal-inner,
+    .reveal-inner.in-view {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+
+    /* Fade-up aman: tidak pernah macet invisible jika observer/GSAP gagal */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s var(--ease-expo), transform 0.9s var(--ease-expo);
+    }
+    .fade-up.in-view,
+    html.no-anim .fade-up {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Efek kata manifesto menyala satu per satu mengikuti scroll */
+    .scrub-word {
+      opacity: 0.18;
+      transition: opacity 0.15s linear;
+      will-change: opacity;
+    }
+    html.no-anim .scrub-word {
+      opacity: 1 !important;
+    }
+
+    /* Tombol Rolling Text + Curtain Wipe Fill */
+    .btn-roll {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .btn-roll::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-color: var(--btn-fill, var(--kiln));
+      transform: translateY(102%);
+      border-radius: 50% 50% 0 0;
+      transition: transform 0.55s var(--ease-expo), border-radius 0.55s var(--ease-expo);
+    }
+    .btn-roll:hover::before,
+    .btn-roll:focus-visible::before {
+      transform: translateY(0%);
+      border-radius: 0;
+    }
+    .btn-roll .roll-wrap {
+      display: inline-grid;
+      overflow: hidden;
+      height: 1.25em;
+      line-height: 1.25em;
+    }
+    .btn-roll .roll-wrap > span {
+      grid-area: 1 / 1;
+      transition: transform 0.5s var(--ease-expo);
+    }
+    .btn-roll .roll-wrap > span:last-child {
+      transform: translateY(110%);
+    }
+    .btn-roll:hover .roll-wrap > span:first-child {
+      transform: translateY(-110%);
+    }
+    .btn-roll:hover .roll-wrap > span:last-child {
+      transform: translateY(0%);
+    }
+
+    /* Marquee editorial responsif kecepatan scroll */
+    .marquee-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+
+    /* Perforasi pita film 35mm untuk mode strip Layar Kriya */
+    .sprocket-bar {
+      height: 16px;
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0px,
+        transparent 14px,
+        rgb(var(--c-limestone) / 0.14) 14px,
+        rgb(var(--c-limestone) / 0.14) 26px,
+        transparent 26px,
+        transparent 40px
+      );
+      mask-image: linear-gradient(to bottom, transparent 2px, black 2px, black 14px, transparent 14px);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 2px, black 2px, black 14px, transparent 14px);
+    }
+
+    /* Mode Strip Horizontal vs Grid di Desktop */
+    #film-grid.mode-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 2rem;
+      width: max-content;
+      padding-left: clamp(1.25rem, 4vw, 3.5rem);
+      padding-right: clamp(1.25rem, 8vw, 8rem);
+      will-change: transform;
+    }
+    #film-grid.mode-strip .film-plate {
+      width: clamp(280px, 34vw, 460px);
+      flex-shrink: 0;
+    }
+    #film-grid.mode-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 2.5rem 1.5rem;
+      width: 100%;
+    }
+    @media (min-width: 640px) {
+      #film-grid.mode-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      #film-grid.mode-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 3rem 1.75rem;
+      }
+    }
+
+    /* Efek Fokus Sorotan pada Grid Pendiri */
+    @media (hover: hover) and (pointer: fine) {
+      #founders-grid:hover .founder-card:not(:hover) {
+        opacity: 0.42;
+        filter: saturate(0.2);
+      }
+    }
+    .founder-card {
+      transition: opacity 0.55s var(--ease-expo), filter 0.55s var(--ease-expo);
+      will-change: transform;
+    }
+
+    /* Animasi tirai clip-path pada plate gambar */
+    .clip-reveal {
+      clip-path: inset(10% 0% 0% 0%);
+      opacity: 0.35;
+      transition: clip-path 1s var(--ease-expo), opacity 0.9s var(--ease-expo);
+    }
+    .clip-reveal.in-view {
+      clip-path: inset(0% 0% 0% 0%);
+      opacity: 1;
+    }
+
+    /* Animasi Ken Burns di ruang pemutaran film */
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1.02) translate(0%, 0%); }
+      50% { transform: scale(1.1) translate(-1.5%, -1%); }
+      100% { transform: scale(1.02) translate(0%, 0%); }
+    }
+    .screening-active { animation: kenBurnsSlow 18s ease-in-out infinite; }
+    .screening-paused { animation-play-state: paused; }
+
+    /* Animasi titik REC berkedip */
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .rec-dot { animation: recPulse 1.8s ease-in-out infinite; }
+
+    /* Animasi pegas tombol Upvote forum + letupan +1 */
+    @keyframes upvotePop {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.86); }
+      70% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+    .upvote-pop { animation: upvotePop 0.42s var(--ease-spring); }
+
+    @keyframes floatSpark {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -26px) scale(1.1); }
+    }
+    .spark-plus {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      pointer-events: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--kiln);
+      font-weight: 600;
+      animation: floatSpark 0.65s var(--ease-expo) forwards;
+    }
+
+    /* Kursor Kustom Dua Lapis Desktop */
+    @media (hover: hover) and (pointer: fine) {
+      body.has-custom-cursor,
+      body.has-custom-cursor a,
+      body.has-custom-cursor button,
+      body.has-custom-cursor [data-cursor] {
+        cursor: none;
+      }
+      #cursor-dot {
+        position: fixed;
+        top: 0; left: 0;
+        z-index: 131;
+        width: 6px; height: 6px;
+        border-radius: 9999px;
+        background-color: var(--kiln);
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        transition: opacity 0.25s ease, transform 0.2s ease;
+      }
+      #cursor-ring {
+        position: fixed;
+        top: 0; left: 0;
+        z-index: 130;
+        width: 34px; height: 34px;
+        border-radius: 9999px;
+        border: 1px solid rgb(var(--c-limestone) / 0.55);
+        background-color: transparent;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: translate(-50%, -50%);
+        transition: width 0.32s var(--ease-expo), height 0.32s var(--ease-expo), background-color 0.28s ease, border-color 0.28s ease, opacity 0.25s ease;
+        mix-blend-mode: difference;
+      }
+      #cursor-ring.is-labeled {
+        mix-blend-mode: normal;
+        width: auto;
+        min-width: 78px;
+        height: 32px;
+        padding: 0 14px;
+        background-color: var(--kiln);
+        border-color: var(--kiln);
+        color: var(--limestone);
+      }
+      #cursor-ring.is-pointer {
+        width: 50px;
+        height: 50px;
+        border-color: var(--kiln);
+      }
+    }
+
+    /* Efek garis bawah tautan editorial & state aktif */
+    .nav-link {
+      position: relative;
+      padding-bottom: 3px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--kiln);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.45s var(--ease-expo);
+    }
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    .nav-link.is-active {
+      color: var(--limestone);
+    }
+
+    /* Agenda swipe highlight di Meja Temu */
+    .agenda-row {
+      position: relative;
+      overflow: hidden;
+      padding: 0.9rem 0.6rem;
+      margin: 0 -0.6rem;
+      transition: color 0.3s ease;
+    }
+    .agenda-row::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgb(var(--c-kiln) / 0.08);
+      transform: translateX(-101%);
+      transition: transform 0.48s var(--ease-expo);
+      pointer-events: none;
+    }
+    .agenda-row:hover::before { transform: translateX(0); }
+
+    /* Scrollbar ramping */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #11100E; }
+    ::-webkit-scrollbar-thumb { background: #3A3630; }
+    ::-webkit-scrollbar-thumb:hover { background: #C25937; }
+
+    /* Media plate film dengan efek zoom halus & parallax */
+    .film-plate img {
+      filter: grayscale(42%) contrast(1.06) brightness(0.86);
+      transition: transform 0.85s var(--ease-expo), filter 0.7s var(--ease-expo);
+      will-change: transform, filter;
+    }
+    .film-plate:hover img {
+      filter: grayscale(0%) contrast(1.04) brightness(0.96);
+    }
+
+    /* Accordion transisi halus */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.55s var(--ease-expo);
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner { overflow: hidden; }
+    .accordion-item[data-open="true"] .accordion-title-text {
+      color: var(--kiln);
+    }
+
+    /* Efek pratinjau sticky kerangka kerja */
+    .framework-stage-img {
+      transition: transform 0.9s var(--ease-expo), opacity 0.5s ease;
+    }
+
+    /* Slide drawer */
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.55s var(--ease-expo);
+    }
+    .drawer-open .drawer-panel { transform: translateX(0); }
+
+    /* Preloader curtain */
+    #preloader {
+      transition: transform 0.95s var(--ease-expo), opacity 0.6s ease;
+    }
+    #preloader.is-done {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    /* Wordmark raksasa footer aman untuk layar 320px hingga 2560px */
+    .footer-wordmark {
+      font-size: clamp(3.6rem, 22vw, 24rem);
+      line-height: 0.84;
+      letter-spacing: -0.04em;
+    }
+
+    /* Utilitas rasio gambar */
+    .aspect-cinema { aspect-ratio: 16 / 9; }
+    .aspect-editorial { aspect-ratio: 4 / 5; }
+    .aspect-plate { aspect-ratio: 3 / 4; }
+
+    /* Penyesuaian viewport laptop pendek agar Hero tidak terpotong */
+    @media (max-height: 740px) and (min-width: 1024px) {
+      #hero-section { padding-top: 5.5rem; padding-bottom: 1.5rem; }
+      #hero-headline-wrap { margin-top: 1.25rem; margin-bottom: 1.25rem; }
+    }
+
+    /* Pastikan modal selalu muat di layar mobile dengan URL bar aktif */
+    #screening-modal > div,
+    #new-thread-modal > div,
+    #join-modal > div {
+      max-height: 90dvh;
+    }
+
+    /* Aksesibilitas: Hormati preferensi Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .scrub-word { opacity: 1 !important; }
+      .fade-up { opacity: 1 !important; transform: none !important; }
+      .clip-reveal { clip-path: none !important; opacity: 1 !important; }
+    }
+  [data-theme="tanah"]{--c-basalt:17 16 14;--c-obsidian:11 10 9;--c-charcoal:26 24 21;--c-limestone:236 231 221;--c-chalk:226 220 207;--c-stoneInk:21 20 18;--c-ash:155 149 138;--c-clay:92 86 77;--c-kiln:194 89 55;--c-kilnDeep:158 66 37;--display:'Instrument Serif'}[data-theme="rawa"]{--c-basalt:14 26 20;--c-obsidian:8 18 13;--c-charcoal:22 39 30;--c-limestone:232 237 218;--c-chalk:218 226 200;--c-stoneInk:16 28 20;--c-ash:140 160 138;--c-clay:70 88 70;--c-kiln:176 134 34;--c-kilnDeep:138 105 24;--display:'Fraunces'}[data-theme="sungai"]{--c-basalt:10 24 38;--c-obsidian:6 16 28;--c-charcoal:18 38 56;--c-limestone:228 238 242;--c-chalk:210 225 232;--c-stoneInk:12 27 40;--c-ash:135 160 175;--c-clay:66 88 104;--c-kiln:14 143 150;--c-kilnDeep:9 108 116;--display:'Syne'}[data-theme="sasirangan"]{--c-basalt:34 14 36;--c-obsidian:24 8 27;--c-charcoal:52 24 54;--c-limestone:246 232 236;--c-chalk:236 216 224;--c-stoneInk:36 16 38;--c-ash:176 146 170;--c-clay:100 70 98;--c-kiln:214 67 112;--c-kilnDeep:170 45 86;--display:'DM Serif Display'}
+[data-theme=sungai] h1{font-size:clamp(2rem,6vw,5.8rem)}
+h1,h2,h3{text-wrap:balance;overflow-wrap:anywhere}
+#hero-section{isolation:isolate}#weave{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.w{display:inline-block;opacity:0;transform:perspective(600px) translateY(.6em) rotateX(-85deg);transform-origin:bottom;transition:.9s var(--ease-expo);transition-delay:calc(var(--i)*70ms)}
+.words-in .w{opacity:1;transform:none}
+.btn-roll:active,#themes button:active{scale:.95}
+.glow{background-image:radial-gradient(260px circle at var(--x,-300px) var(--y,-300px),rgb(var(--c-kiln)/.16),transparent 70%)}
+.ripple{position:fixed;z-index:140;width:12px;height:12px;margin:-6px;border:1px solid rgb(var(--c-kiln));border-radius:50%;pointer-events:none;animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(6);opacity:0}}
+#themes{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:55;display:flex;gap:6px;padding:6px;border-radius:99px;background:rgb(var(--c-obsidian)/.85);border:1px solid rgb(var(--c-limestone)/.2);backdrop-filter:blur(10px)}
+#themes button{width:26px;height:26px;border-radius:50%;border:2px solid transparent;transition:.35s var(--ease-spring)}
+#themes button:hover{transform:translateY(-4px) scale(1.15)}#themes button[aria-pressed=true]{border-color:rgb(var(--c-limestone));width:40px;border-radius:99px}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+#film-grid.mode-strip .film-plate{width:clamp(280px,min(34vw,54vh),460px)}
+@media(min-width:1024px) and (max-height:900px){.strip-on #layar-pin-wrapper{padding:4.5rem 0 1rem}.strip-on #layar-pin-wrapper h2{font-size:3rem}.strip-on #layar-pin-wrapper h2~p,.strip-on #film-grid .line-clamp-2{display:none}.strip-on #layar-pin-wrapper .mb-8{margin-bottom:1rem}}
+@media(max-width:380px){h1{font-size:2.1rem!important}#themes button{width:20px;height:20px}#themes button[aria-pressed=true]{width:28px}}
+@media(prefers-reduced-motion:reduce){.w{opacity:1;transform:none}}
+.qa summary{list-style:none;transition:padding .4s var(--ease-expo),color .3s}.qa summary::-webkit-details-marker{display:none}
+.qa summary:hover{padding-left:.75rem;color:rgb(var(--c-kiln))}.qa-i{transition:transform .45s var(--ease-spring)}.qa[open] .qa-i{transform:rotate(45deg)}
+:root{interpolate-size:allow-keywords}.qa::details-content{height:0;overflow:clip;transition:height .45s var(--ease-expo),content-visibility .45s allow-discrete}.qa[open]::details-content{height:auto}
+
+html,body{overflow-x:clip}img,video,canvas{max-width:100%}
+.qa-win{border:1px solid rgb(var(--c-stoneInk)/.2);background:rgb(var(--c-chalk));border-radius:20px;overflow:hidden}
+.qa-top{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid rgb(var(--c-stoneInk)/.15);font:11px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--c-clay))}
+.qa-top i{width:9px;height:9px;border-radius:50%;background:#3fb950;animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.3}}
+#qa-log{height:clamp(300px,52vh,440px);overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.qb{max-width:86%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.55;animation:qin .45s var(--ease-spring)}
+.qb.bot{align-self:flex-start;background:rgb(var(--c-limestone));border-bottom-left-radius:4px}
+.qb.me{align-self:flex-end;background:rgb(var(--c-kiln));color:rgb(var(--c-limestone));border-bottom-right-radius:4px}
+@keyframes qin{from{opacity:0;transform:translateY(12px) scale(.92)}}
+.dots span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:rgb(var(--c-clay));animation:dt 1s infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dt{40%{transform:translateY(-5px)}}
+#qa-chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px;border-top:1px solid rgb(var(--c-stoneInk)/.15)}
+#qa-chips button{padding:8px 14px;border:1px solid rgb(var(--c-kiln));border-radius:99px;font-size:13px;color:rgb(var(--c-kilnDeep));text-align:left;transition:.3s var(--ease-spring)}
+#qa-chips button:hover:not(:disabled){background:rgb(var(--c-kiln));color:rgb(var(--c-limestone));transform:translateY(-2px)}
+#qa-chips button:disabled{opacity:.4;text-decoration:line-through}
+@supports(animation-timeline:view()){main img:not(#hero-parallax-img):not(#framework-preview-img),.founder-card{animation:pop linear both;animation-timeline:view();animation-range:entry 0% cover 30%}@keyframes pop{from{scale:.9}to{scale:1}}}
+@media(max-width:1023px){#hero-aperture-frame{will-change:transform}}
+
+#layar-pin-wrapper{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:clip;padding-top:4.5rem!important;padding-bottom:1.25rem!important}
+#film-strip-viewport{overflow:clip}
+#film-grid.mode-strip{gap:clamp(1rem,2.4vw,2rem);padding-left:clamp(1rem,4vw,3.5rem);padding-right:clamp(1.25rem,8vw,8rem);will-change:transform}
+#film-grid.mode-strip .film-plate{width:clamp(248px,min(80vw,52vh),460px);user-select:none}
+@media(max-height:820px){#layar-pin-wrapper h2~p{display:none}#layar-pin-wrapper .mb-8,#layar-pin-wrapper .mb-10{margin-bottom:.9rem}#layar-pin-wrapper h2{font-size:clamp(2.2rem,5vw,3.6rem)}#film-grid .line-clamp-2{display:none}}
+@media(max-height:620px){#layar-pin-wrapper{padding-top:3.5rem!important}#sprocket-top,#sprocket-bottom>div:last-child{display:none}}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+button:active:not(:disabled){scale:.97}
+:focus-visible{outline:2px solid rgb(var(--c-kiln));outline-offset:3px;border-radius:2px}
+::selection{background:rgb(var(--c-kiln));color:rgb(var(--c-limestone))}
+.fade-up:nth-child(2){transition-delay:.08s}.fade-up:nth-child(3){transition-delay:.16s}.fade-up:nth-child(4){transition-delay:.24s}
+.film-plate,.founder-card{transition:translate .6s var(--ease-expo)}.film-plate:hover,.founder-card:hover{translate:0 -6px}
+#pendiri,#layar-kriya{background-image:radial-gradient(60vmax circle at 15% 20%,rgb(var(--c-kiln)/.10),transparent 60%),radial-gradient(50vmax circle at 85% 80%,rgb(var(--c-kiln)/.07),transparent 60%);background-size:160% 160%;animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{background-position:100% 100%}}
+@media(prefers-reduced-motion:reduce){#pendiri,#layar-kriya{animation:none}}
+
+#layar-pin-wrapper{height:100svh;min-height:0;justify-content:flex-start;padding-top:4.75rem!important;padding-bottom:1rem!important}
+@media(min-width:1024px){#layar-pin-wrapper{padding-top:5.75rem!important}}
+#layar-pin-wrapper>*{flex:none}
+#layar-pin-wrapper h2{font-size:clamp(2rem,7.4vh,5rem)!important;line-height:.95}
+#layar-pin-wrapper .mb-8,#layar-pin-wrapper .mb-10{margin-bottom:clamp(.5rem,2vh,1.5rem)}
+#layar-pin-wrapper .pb-4{padding-bottom:.6rem}
+#layar-pin-wrapper h2~p{display:block}
+#film-strip-viewport{flex:1 1 0!important;min-height:0;display:flex;align-items:stretch}
+#sprocket-bottom{margin-top:.6rem}
+#film-grid.mode-strip{padding-right:clamp(1rem,4vw,3.5rem);height:auto}
+#film-grid.mode-strip .film-plate{width:min(82vw,440px);height:auto;min-height:0}
+@media(min-width:900px){#film-grid.mode-strip .film-plate{width:min(34vw,440px)}}
+#film-grid .film-plate>div:last-child{flex:none!important;margin-top:.7rem;padding-bottom:.6rem}
+#film-grid .film-plate>div:first-child{flex:none;margin-bottom:.4rem}
+#film-grid .film-plate>button{flex:1 1 0;min-height:70px;aspect-ratio:auto!important;position:relative}
+#film-grid .film-plate>button img{position:absolute;inset:0;width:100%;height:100%}
+#film-grid h3{font-size:clamp(1.15rem,3.2vh,1.9rem)}
+@media(max-height:900px){#layar-pin-wrapper h2~p,#film-grid .line-clamp-2{display:none}}
+@media(max-height:560px){#sprocket-top,#sprocket-bottom>div:first-child{display:none}#layar-pin-wrapper .border-b{display:none}}
+
+.mt-box{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid rgb(var(--c-stoneInk)/.2);background:rgb(var(--c-chalk));border-radius:20px;position:relative}
+.mt-in{width:100%;background:rgb(var(--c-limestone));border:1px solid rgb(var(--c-stoneInk)/.22);padding:10px 12px;border-radius:12px;font-size:15px;color:inherit;transition:border-color .3s,box-shadow .3s;resize:vertical}
+.mt-in:focus{outline:none;border-color:rgb(var(--c-kiln));box-shadow:0 0 0 3px rgb(var(--c-kiln)/.18)}
+.mt-btn{padding:10px 22px;border-radius:99px;background:rgb(var(--c-kiln));color:rgb(var(--c-limestone));font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:transform .35s var(--ease-spring),opacity .3s}
+.mt-btn:hover:not(:disabled){transform:translateY(-2px)}.mt-btn:disabled{opacity:.5}
+.mt-card{border-top:1px solid rgb(var(--c-stoneInk)/.15);padding:18px 0}.mt-new{animation:qin .55s var(--ease-spring)}
+.mt-reply{margin:14px 0 0 14px;padding:0 0 0 14px;border-top:0;border-left:2px solid rgb(var(--c-kiln)/.45)}
+.mt-av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:15px}
+.mt-act{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgb(var(--c-clay));padding:6px 0;transition:color .25s}
+.mt-act:hover:not(:disabled){color:rgb(var(--c-kiln))}.mt-act:disabled{color:rgb(var(--c-kiln))}
+.mt-badge{margin-left:8px;padding:2px 8px;border-radius:99px;background:rgb(var(--c-kiln));color:rgb(var(--c-limestone));font:10px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
+.mt-sk{height:78px;margin:12px 0;border-radius:14px;background:linear-gradient(90deg,transparent,rgb(var(--c-stoneInk)/.09),transparent) rgb(var(--c-stoneInk)/.05);background-size:200% 100%;animation:sk 1.2s infinite}@keyframes sk{to{background-position:-200% 0}}
+</style>
+</head>
+<body class="bg-basalt text-limestone antialiased selection:bg-kiln selection:text-limestone">
+
+  <!-- Tekstur Grain Layar Film -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Kursor Kustom Dua Lapis Desktop -->
+  <div id="cursor-dot" class="hidden md:block opacity-0" aria-hidden="true"></div>
+  <div id="cursor-ring" class="hidden md:flex opacity-0 text-[10px] font-mono uppercase tracking-[0.14em]" aria-hidden="true">
+    <span id="cursor-ring-text" class="hidden whitespace-nowrap"></span>
+  </div>
+
+  <!-- Layar Preloader Bergaya Exposure Counter Kamera -->
+  <div id="preloader" class="fixed inset-0 z-[150] bg-obsidian flex flex-col justify-between p-5 sm:p-8 md:p-12 border-b hairline-dark" aria-live="polite">
+    <div class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-ash gap-3">
+      <span>UGK / KOLEKTIF UMKM AMUNTAI</span>
+      <span class="hidden xs:inline">HULU SUNGAI UTARA · 2026</span>
+    </div>
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-kiln mb-2 sm:mb-3">UMKM Nang Gagah, Kebanggaan Amuntai</p>
+        <h2 class="font-serif text-[clamp(2.8rem,10vw,7.5rem)] tracking-tight leading-none text-limestone">
+          Ung<span class="italic text-ash">kai.</span>
+        </h2>
+      </div>
+      <div class="text-left md:text-right">
+        <div id="preloader-percent" class="font-mono text-4xl sm:text-6xl font-medium tracking-tighter text-limestone tabular-nums">000</div>
+        <div class="w-44 sm:w-64 h-[1px] bg-white/15 mt-3 relative overflow-hidden">
+          <div id="preloader-bar" class="h-full bg-kiln w-0 transition-all duration-100 ease-out"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ash/70">
+      <span>Hafiz · Sa'id · Riady</span>
+      <span>Tanya Jawab · Video Profil · Promosi</span>
+    </div>
+  </div>
+
+  <!-- Indikator Progres Gulir Tipis -->
+  <div class="fixed top-0 left-0 right-0 z-[70] h-[2px] bg-transparent pointer-events-none">
+    <div id="scroll-progress" class="h-full w-full bg-kiln"></div>
+  </div>
+
+  <!-- Chapter Spy Pill Mengambang (Desktop & Tablet) -->
+  <aside id="chapter-spy" class="hidden sm:flex fixed bottom-5 right-5 z-[55] items-center gap-3 px-3.5 py-2 bg-obsidian/85 backdrop-blur-md border hairline-dark text-limestone font-mono text-[10px] uppercase tracking-[0.15em] transition-opacity duration-500 opacity-0 pointer-events-none">
+    <span class="w-1.5 h-1.5 rounded-full bg-kiln rec-dot"></span>
+    <span id="chapter-spy-label">00 / Pembuka</span>
+    <span class="text-ash/50">|</span>
+    <span id="chapter-spy-pct" class="tabular-nums text-ash">00%</span>
+  </aside>
+
+  <!-- Header Navigasi Minimalis & Aman di Lebar 320px -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-[60] transition-all duration-500 border-b border-transparent">
+    <div class="w-full px-4 sm:px-6 md:px-10 lg:px-14 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Logo Motif Anyaman + Wordmark Magnetik -->
+      <a href="#top" data-magnetic="0.22" class="flex items-center gap-2 sm:gap-3 group shrink-0" data-cursor="BERANDA" aria-label="UNGKAI Beranda">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-limestone group-hover:text-kiln transition-colors duration-300 shrink-0" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="4" y="4" width="20" height="20" transform="rotate(45 14 14)" stroke="currentColor" stroke-width="1.35" />
+          <path d="M9 10.5V15C9 17.76 11.24 20 14 20C16.76 20 19 17.76 19 15V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+          <circle cx="14" cy="11" r="1.8" fill="#C25937" />
+        </svg>
+        <span class="font-sans font-semibold text-[11px] sm:text-sm tracking-[0.18em] sm:tracking-[0.22em] uppercase text-limestone whitespace-nowrap">Ungkai</span>
+      </a>
+
+      <!-- Tautan Navigasi Desktop -->
+      <nav class="hidden lg:flex items-center gap-8 text-[11px] font-mono uppercase tracking-[0.14em] text-limestone/75" aria-label="Navigasi Utama">
+        <a href="#manifesto" data-spy-link="manifesto" class="nav-link hover:text-limestone transition-colors">Manifesto</a>
+        <a href="#meja-temu" data-spy-link="meja-temu" class="nav-link hover:text-limestone transition-colors">Tanya Jawab</a>
+        <a href="#layar-kriya" data-spy-link="layar-kriya" class="nav-link hover:text-limestone transition-colors">Video &amp; Promosi</a>
+        <a href="#pendiri" data-spy-link="pendiri" class="nav-link hover:text-limestone transition-colors">Pendiri</a>
+      </nav>
+
+      <!-- Kontrol Suara Taktil & Tombol Ajukan -->
+      <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+        <button id="sound-toggle" type="button" class="hidden md:inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-ash hover:text-limestone transition-colors px-2 py-1.5" aria-pressed="false" title="Aktifkan efek suara ruang taktil opsional">
+          <span id="sound-bars" class="inline-flex items-end gap-[2px] h-3">
+            <span class="w-[2px] h-1 bg-current transition-all"></span>
+            <span class="w-[2px] h-2.5 bg-current transition-all"></span>
+            <span class="w-[2px] h-1.5 bg-current transition-all"></span>
+          </span>
+          <span id="sound-label" class="whitespace-nowrap">Suara: Mati</span>
+        </button>
+
+        <button type="button" data-open-join="video" data-magnetic="0.2" data-cursor="AJUKAN" class="btn-roll inline-flex items-center gap-1.5 sm:gap-2 border border-limestone/35 bg-limestone/5 hover:border-kiln text-limestone px-3 py-1.5 sm:px-5 sm:py-2.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] whitespace-nowrap transition-colors duration-300" style="--btn-fill:#C25937;">
+          <span class="w-1.5 h-1.5 rounded-full bg-kiln shrink-0"></span>
+          <span class="roll-wrap"><span>Gabung</span><span>Gabung</span></span>
+        </button>
+
+        <!-- Tombol Menu Mobile & Tablet -->
+        <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center w-9 h-9 border border-limestone/25 text-limestone shrink-0" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="4" y1="8" x2="20" y2="8" />
+            <line x1="4" y1="16" x2="20" y2="16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Overlay Navigasi Mobile -->
+  <div id="mobile-menu" class="fixed inset-0 z-[65] bg-obsidian/95 backdrop-blur-sm hidden flex-col justify-between p-6 pt-24">
+    <button id="mobile-menu-close" type="button" class="absolute top-5 right-5 p-3 border border-limestone/25 text-limestone font-mono text-xs uppercase tracking-[0.15em]" aria-label="Tutup menu">
+      Tutup ✕
+    </button>
+    <nav class="flex flex-col gap-5 mt-6">
+      <a href="#manifesto" class="mobile-nav-link font-serif text-5xl text-limestone hover:text-kiln transition-colors border-b hairline-dark pb-3">01 — Manifesto</a>
+      <a href="#layar-kriya" class="mobile-nav-link font-serif text-5xl text-limestone hover:text-kiln transition-colors border-b hairline-dark pb-3">02 — Video &amp; Promosi</a>
+      <a href="#meja-temu" class="mobile-nav-link font-serif text-5xl text-limestone hover:text-kiln transition-colors border-b hairline-dark pb-3">03 — Tanya Jawab</a>
+      <a href="#pendiri" class="mobile-nav-link font-serif text-5xl text-limestone hover:text-kiln transition-colors border-b hairline-dark pb-3">04 — Pendiri</a>
+    </nav>
+    <div class="space-y-4">
+      <button type="button" data-open-join="video" class="w-full py-4 bg-kiln text-limestone font-mono text-xs uppercase tracking-[0.16em]">
+        Ajukan Video Profil
+      </button>
+      <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ash flex justify-between">
+        <span>UNGKAI · Amuntai, HSU</span>
+        <span>Hafiz · Sa'id · Riady</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- KONTEN UTAMA -->
+  <main id="top">
+
+    <!-- ==================== BAGIAN 01: HERO EDITORIAL & APERTURE SCRUB ==================== -->
+    <section id="hero-section" data-spy-section="hero" data-spy-label="00 / Pembuka" class="relative min-h-[100svh] w-full pt-20 sm:pt-24 lg:pt-28 pb-10 sm:pb-14 px-4 sm:px-6 md:px-10 lg:px-14 flex flex-col justify-between bg-basalt">
+      <!-- Baris Metadata Atas -->
+      <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-4 border-t border-b hairline-dark py-2.5 sm:py-3 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-ash">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-kiln rec-dot shrink-0"></span>
+          <span class="truncate">Tanya Jawab · Video Profil · Promosi Komunitas</span>
+        </div>
+        <div class="hidden md:block">Amuntai, HSU · Ed. 01 — 2026</div>
+        <div id="live-clock" class="tabular-nums text-limestone/80 shrink-0">11:25:00 WITA</div>
+      </div>
+
+      <!-- Judul Utama Tipografi Campuran Serif + Lencana Putar Scroll -->
+      <div id="hero-headline-wrap" class="relative my-8 sm:my-12 lg:my-14 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-6 items-end">
+        <div class="lg:col-span-8 relative">
+          <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-kiln mb-3 fade-up">UNGKAI — Hulu Sungai Utara</p>
+          <h1 class="font-serif text-[clamp(2.35rem,7.6vw,7.4rem)] leading-[0.9] tracking-[-0.025em] text-limestone">
+            <span class="mask-line"><span class="reveal-inner">UMKM Nang Gagah,</span></span>
+            <span class="mask-line"><span class="reveal-inner" style="transition-delay:120ms;">Kebanggaan <em class="italic text-kiln font-normal">Amuntai</em>.</span></span>
+          </h1>
+        </div>
+
+        <div class="lg:col-span-4 lg:pb-2 flex flex-col justify-between gap-5 sm:gap-6">
+          <!-- Lencana Segel UNGKAI yang berputar mengikuti scroll -->
+          <div class="hidden lg:flex items-center justify-end -mb-2">
+            <div class="relative w-20 h-20 flex items-center justify-center">
+              <svg id="hero-scroll-seal" class="w-20 h-20 text-ash/60 will-change-transform" viewBox="0 0 120 120" aria-hidden="true">
+                <defs>
+                  <path id="sealCircle" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+                </defs>
+                <text fill="currentColor" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="2.8">
+                  <textPath href="#sealCircle">UNGKAI • AMUNTAI • KRIYA &amp; IDE •</textPath>
+                </text>
+              </svg>
+              <span class="absolute w-2 h-2 rounded-full bg-kiln"></span>
+            </div>
+          </div>
+
+          <p class="fade-up text-[13.5px] sm:text-[15px] leading-relaxed text-limestone/75 font-light max-w-md" style="transition-delay:220ms;">
+            Rumah <strong class="font-medium text-limestone">forum diskusi dan bertukar ide</strong> bagi pelaku UMKM serta pengrajin Amuntai. Lewat kegiatan <strong class="font-medium text-limestone">pembuatan video profil</strong> dan <strong class="font-medium text-limestone">promosi bersama komunitas</strong>, kita angkat karya lokal agar makin dikenal luas.
+          </p>
+          <div class="fade-up flex flex-wrap items-center gap-2.5 sm:gap-3" style="transition-delay:320ms;">
+            <a href="#meja-temu" data-magnetic="0.18" data-cursor="QNA" class="btn-roll inline-flex items-center gap-2.5 bg-limestone text-stoneInk hover:text-limestone px-4 py-2.5 sm:px-5 sm:py-3 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] transition-colors duration-300" style="--btn-fill:#C25937;">
+              <span class="roll-wrap"><span>Tanya Jawab</span><span>Lihat Jawaban</span></span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#layar-kriya" data-magnetic="0.18" data-cursor="ARSIP" class="btn-roll inline-flex items-center gap-2 border border-limestone/25 hover:border-kiln text-limestone px-4 py-2.5 sm:px-5 sm:py-3 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] transition-colors duration-300" style="--btn-fill:#1A1815;">
+              <span class="roll-wrap"><span>Video &amp; Promosi</span><span>Layar Kriya</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bingkai Cinema Utama: Aperture Expanding saat di-scroll (Desktop) -->
+      <div id="hero-aperture-stage" class="relative w-full">
+        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-ash mb-2.5">
+          <span>[ SOROTAN KOMUNITAS — AMUNTAI, HSU ]</span>
+          <span class="tabular-nums">REC 00:04:18:09 · 24FPS</span>
+        </div>
+
+        <div id="hero-aperture-frame" class="w-full origin-center will-change-transform">
+          <button type="button" data-open-film="0" data-cursor="PUTAR FILM" class="group relative block w-full overflow-hidden bg-charcoal aspect-[16/10] sm:aspect-[16/9] lg:aspect-[21/9] text-left border hairline-dark">
+            <!-- Gambar Dokumenter Perajin -->
+            <img
+              id="hero-parallax-img"
+              src="https://images.pexels.com/photos/37444929/pexels-photo-37444929.jpeg?auto=compress&cs=tinysrgb&w=1600"
+              alt="Perajin tradisional sedang berkarya di bengkel dengan cahaya alami"
+              onerror="this.onerror=null;this.src='https://placehold.co/1600x700/1A1815/ECE7DD?text=UNGKAI+AMUNTAI+VIDEO+PROFIL';"
+              class="w-full h-full object-cover scale-105 brightness-[0.72] contrast-[1.08] grayscale-[25%] group-hover:grayscale-0 group-hover:brightness-[0.84] transition-all duration-700 ease-out will-change-transform"
+            />
+
+            <!-- Vignette & Bingkai Kamera 16mm -->
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-obsidian/30 pointer-events-none"></div>
+            <div class="absolute inset-3 sm:inset-6 pointer-events-none border border-limestone/15 hidden sm:block transition-all duration-700 group-hover:inset-4">
+              <span class="absolute -top-px -left-px w-4 h-4 border-t border-l border-limestone/70"></span>
+              <span class="absolute -top-px -right-px w-4 h-4 border-t border-r border-limestone/70"></span>
+              <span class="absolute -bottom-px -left-px w-4 h-4 border-b border-l border-limestone/70"></span>
+              <span class="absolute -bottom-px -right-px w-4 h-4 border-b border-r border-limestone/70"></span>
+            </div>
+
+            <!-- Tombol Play Minimal Tengah Magnetik -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div data-magnetic="0.3" class="w-14 h-14 sm:w-20 sm:h-20 rounded-full border border-limestone/70 bg-obsidian/45 backdrop-blur-[2px] flex items-center justify-center group-hover:scale-110 group-hover:bg-kiln group-hover:border-kiln transition-all duration-500">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-limestone ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="7,4 20,12 7,20" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Keterangan Film di Sudut Bawah -->
+            <div class="absolute bottom-3 left-3 right-3 sm:bottom-8 sm:left-8 sm:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-1.5 sm:gap-2">
+              <div>
+                <p class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-kiln">Contoh Video Profil &amp; Promosi Komunitas</p>
+                <p class="font-serif text-xl sm:text-3xl md:text-4xl text-limestone leading-tight">Serat Rawa Menjadi Karya Bernilai</p>
+              </div>
+              <span class="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.14em] text-limestone/80">
+                Tonton Pratinjau · 03:54
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strip Marquee Kinetic Disiplin Kriya Amuntai & Pilar UNGKAI -->
+    <div class="marquee-viewport border-t border-b hairline-dark bg-obsidian py-3.5 sm:py-4 select-none">
+      <div id="velocity-marquee" class="marquee-track font-serif text-xl sm:text-2xl md:text-3xl tracking-wide text-limestone/85">
+        <div class="flex items-center shrink-0">
+          <span class="mx-4 sm:mx-7">Lampit Rotan Amuntai</span>
+          <span class="text-kiln font-mono text-xs sm:text-sm">◆</span>
+          <span class="mx-4 sm:mx-7 italic">Anyaman Ilung (Eceng Gondok)</span>
+          <span class="text-kiln font-mono text-xs sm:text-sm">◆</span>
+          <span class="mx-4 sm:mx-7">Tanya Jawab</span>
+          <span class="text-kiln font-mono text-xs sm:text-sm">◆</span>
+          <span class="mx-4 sm:mx-7 italic">Tikar Purun Rawa</span>
+          <span class="text-kiln font-mono text-xs sm:text-sm">◆</span>
+          <span class="mx-4 sm:mx-7">Video Profil Pengrajin</span>
+          <span class="text-kiln font-mono text-xs sm:text-sm">◆</span>
+          <span class="mx-4 sm:mx-7 italic">Promosi Melalui Komunitas</span>
+          <span class="text-kiln font-mono text-xs sm:text-sm">◆</span>
+        </div>
+        <div class="flex items-center shrink-0" aria-hidden="true">
+          <span class="mx-4 sm:mx-7">Lampit Rotan Amuntai</span>
+          <span class="text-kiln font-mono text-xs sm:text-sm">◆</span>
+          <span class="mx-4 sm:mx-7 italic">Anyaman Ilung (Eceng Gondok)</span>
+          <span class="text-kiln font-mono text-xs sm:text-sm">◆</span>
+          <span class="mx-4 sm:mx-7">Tanya Jawab</span>
+          <span class="text-kiln font-mono text-xs sm:text-sm">◆</span>
+          <span class="mx-4 sm:mx-7 italic">Tikar Purun Rawa</span>
+          <span class="text-kiln font-mono text-xs sm:text-sm">◆</span>
+          <span class="mx-4 sm:mx-7">Video Profil Pengrajin</span>
+          <span class="text-kiln font-mono text-xs sm:text-sm">◆</span>
+          <span class="mx-4 sm:mx-7 italic">Promosi Melalui Komunitas</span>
+          <span class="text-kiln font-mono text-xs sm:text-sm">◆</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== BAGIAN 02: MANIFESTO SCRUB & STICKY LEDGER ==================== -->
+    <section id="manifesto" data-spy-section="manifesto" data-spy-label="01 / Manifesto" class="bg-limestone text-stoneInk py-16 sm:py-24 lg:py-36 px-4 sm:px-6 md:px-10 lg:px-14">
+      <div class="w-full max-w-[1440px] mx-auto">
+        <!-- Penanda Bab -->
+        <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-4 border-b hairline-light pb-4 mb-12 sm:mb-20 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.15em] text-clay">
+          <span>01 / Manifesto &amp; Fokus Komunitas</span>
+          <span>UMKM Nang Gagah, Kebanggaan Amuntai</span>
+        </div>
+
+        <!-- Spread Asimetris 12 Kolom dengan Scroll-Scrubbed Typography -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-start">
+          <div class="lg:col-span-7">
+            <h2 id="manifesto-scrub-text" class="font-serif text-[clamp(2.1rem,5.4vw,4.9rem)] leading-[1.01] tracking-[-0.02em] text-stoneInk">
+              Berdiskusi dalam satu meja, tumbuh bersama lewat <em class="italic text-kiln font-normal">cerita</em> dan promosi kolektif.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-4 lg:col-start-9 space-y-5 sm:space-y-6 fade-up">
+            <p class="text-[14.5px] sm:text-[15.5px] leading-relaxed text-stoneInk/80">
+              Terlalu sering pelaku UMKM dan pengrajin di Amuntai berjuang sendiri—memikirkan ide produk, mengolah bahan rawa, hingga bingung mempromosikan hasil karya agar bernilai layak di pasar luas.
+            </p>
+            <p class="text-[14.5px] sm:text-[15.5px] leading-relaxed text-stoneInk/80">
+              <strong class="font-semibold text-stoneInk">UNGKAI</strong> (<em class="italic">UMKM Nang Gagah, Kebanggaan Amuntai</em>) diinisiasi oleh Hafiz, Sa'id, dan Riady sebagai <strong class="font-semibold text-stoneInk">forum diskusi dan bertukar ide</strong>. Kegiatan rutinnya memproduksi video profil UMKM/pengrajin lalu menggerakkan promosi bersama lewat jejaring komunitas.
+            </p>
+            <div class="pt-4 border-t hairline-light grid grid-cols-2 gap-4 sm:gap-6 font-mono">
+              <div>
+                <div class="text-3xl sm:text-4xl font-sans font-semibold text-stoneInk tracking-tight counter-roll" data-count-to="3" data-pad="2">03</div>
+                <div class="text-[10px] uppercase tracking-[0.14em] text-clay mt-1">Pilar Gerak<br/>Forum · Video · Promosi</div>
+              </div>
+              <div>
+                <div class="text-3xl sm:text-4xl font-sans font-semibold text-stoneInk tracking-tight counter-roll" data-count-to="3" data-pad="2">03</div>
+                <div class="text-[10px] uppercase tracking-[0.14em] text-clay mt-1">Pendiri Kolektif<br/>Hafiz · Sa'id · Riady</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kerangka Kerja 4 Tahap: Sticky Plate Pratinjau + Accordion Interaktif -->
+        <div class="mt-20 sm:mt-28 lg:mt-32">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
+            <div>
+              <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-kiln mb-2">Siklus Kegiatan UNGKAI</p>
+              <h3 class="font-serif text-3xl sm:text-5xl text-stoneInk tracking-tight">Dari bertukar ide ke promosi bareng</h3>
+            </div>
+            <p class="text-[13.5px] sm:text-sm text-clay max-w-sm">Arahkan kursor atau klik tiap tahap untuk melihat alur gerak komunitas.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <!-- Panel Sticky Pratinjau Visual Desktop -->
+            <div class="hidden lg:block lg:col-span-4 lg:sticky lg:top-28">
+              <div class="relative overflow-hidden aspect-editorial bg-chalk border hairline-light">
+                <img
+                  id="framework-preview-img"
+                  src="https://images.pexels.com/photos/36489533/pexels-photo-36489533.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                  alt="Tahap 01: Forum Diskusi dan Bertukar Ide UNGKAI"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x1000/E2DCCF/151412?text=UNGKAI+STAGE';"
+                  class="framework-stage-img w-full h-full object-cover grayscale-[20%] contrast-[1.04]"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-stoneInk/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between text-limestone">
+                  <div>
+                    <p id="framework-preview-step" class="font-mono text-[10px] uppercase tracking-[0.16em] text-kiln">Tahap 01 / 04</p>
+                    <p id="framework-preview-title" class="font-serif text-2xl leading-tight mt-0.5">Forum Diskusi &amp; Ide</p>
+                  </div>
+                  <span id="framework-preview-num" class="font-serif italic text-5xl leading-none text-limestone/45">01</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion Ledger -->
+            <div id="framework-accordion" class="lg:col-span-8 border-t hairline-light">
+              <!-- Item 01 -->
+              <div class="accordion-item border-b hairline-light" data-open="true" data-stage-idx="0">
+                <button type="button" class="accordion-trigger w-full py-5 sm:py-7 grid grid-cols-12 gap-3 sm:gap-4 items-center text-left group">
+                  <span class="col-span-2 sm:col-span-1 font-mono text-xs text-kiln">01</span>
+                  <span class="col-span-8 sm:col-span-7 accordion-title-text font-serif text-2xl sm:text-3xl md:text-4xl text-stoneInk group-hover:translate-x-1.5 transition-all">Forum Diskusi &amp; Bertukar Ide</span>
+                  <span class="hidden sm:block sm:col-span-3 font-mono text-[10px] uppercase tracking-[0.12em] text-clay text-right">Fokus Utama</span>
+                  <span class="col-span-2 sm:col-span-1 text-right font-mono text-xl text-stoneInk accordion-icon">−</span>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-inner">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 pb-7 pt-1">
+                      <div class="sm:col-span-6 sm:col-start-2 text-sm sm:text-[15px] leading-relaxed text-stoneInk/80">
+                        Inti dari UNGKAI adalah ruang obrolan yang setara. Para pelaku UMKM dan pengrajin duduk semeja—baik daring maupun kopdar di Amuntai—untuk membedah ide produk baru, berbagi solusi harga &amp; bahan baku, dan saling menguatkan tanpa rasa gengsi.
+                      </div>
+                      <div class="sm:col-span-4 sm:col-start-9 font-mono text-[10.5px] uppercase tracking-[0.12em] text-clay space-y-2 sm:border-l hairline-light sm:pl-5">
+                        <p>• Sesi tukar ide bulanan</p>
+                        
+                        <p>• Solusi nyata sesama UMKM</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 02 -->
+              <div class="accordion-item border-b hairline-light" data-open="false" data-stage-idx="1">
+                <button type="button" class="accordion-trigger w-full py-5 sm:py-7 grid grid-cols-12 gap-3 sm:gap-4 items-center text-left group">
+                  <span class="col-span-2 sm:col-span-1 font-mono text-xs text-kiln">02</span>
+                  <span class="col-span-8 sm:col-span-7 accordion-title-text font-serif text-2xl sm:text-3xl md:text-4xl text-stoneInk group-hover:translate-x-1.5 transition-all">Pembuatan Video Profil UMKM</span>
+                  <span class="hidden sm:block sm:col-span-3 font-mono text-[10px] uppercase tracking-[0.12em] text-clay text-right">Kegiatan Inti</span>
+                  <span class="col-span-2 sm:col-span-1 text-right font-mono text-xl text-stoneInk accordion-icon">+</span>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-inner">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 pb-7 pt-1">
+                      <div class="sm:col-span-6 sm:col-start-2 text-sm sm:text-[15px] leading-relaxed text-stoneInk/80">
+                        Kami turun langsung ke rumah produksi atau bengkel pengrajin di Amuntai untuk merekam proses kerja asli, karakter pemilik usaha, dan keunggulan produk. Hasilnya adalah video profil yang siap dipakai untuk memperkenalkan merek ke calon pembeli maupun pameran.
+                      </div>
+                      <div class="sm:col-span-4 sm:col-start-9 font-mono text-[10.5px] uppercase tracking-[0.12em] text-clay space-y-2 sm:border-l hairline-light sm:pl-5">
+                        <p>• 1 Video Profil Utama</p>
+                        <p>• Potongan vertikal Reels/TikTok</p>
+                        <p>• Dokumentasi foto karya</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 03 -->
+              <div class="accordion-item border-b hairline-light" data-open="false" data-stage-idx="2">
+                <button type="button" class="accordion-trigger w-full py-5 sm:py-7 grid grid-cols-12 gap-3 sm:gap-4 items-center text-left group">
+                  <span class="col-span-2 sm:col-span-1 font-mono text-xs text-kiln">03</span>
+                  <span class="col-span-8 sm:col-span-7 accordion-title-text font-serif text-2xl sm:text-3xl md:text-4xl text-stoneInk group-hover:translate-x-1.5 transition-all">Promosi Melalui Komunitas</span>
+                  <span class="hidden sm:block sm:col-span-3 font-mono text-[10px] uppercase tracking-[0.12em] text-clay text-right">Amplifikasi</span>
+                  <span class="col-span-2 sm:col-span-1 text-right font-mono text-xl text-stoneInk accordion-icon">+</span>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-inner">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 pb-7 pt-1">
+                      <div class="sm:col-span-6 sm:col-start-2 text-sm sm:text-[15px] leading-relaxed text-stoneInk/80">
+                        Video profil tidak berhenti di arsip pribadi. Setiap anggota UNGKAI saling membantu menayangkan, merekomendasikan, dan mempromosikan usaha rekan satu komunitas ke jejaring masing-masing—melipatgandakan jangkauan secara organik tanpa biaya iklan besar.
+                      </div>
+                      <div class="sm:col-span-4 sm:col-start-9 font-mono text-[10.5px] uppercase tracking-[0.12em] text-clay space-y-2 sm:border-l hairline-light sm:pl-5">
+                        <p>• Tayang serentak kanal anggota</p>
+                        <p>• Rekomendasi silang lokal</p>
+                        <p>• Jangkauan pembeli luar daerah</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 04 -->
+              <div class="accordion-item border-b hairline-light" data-open="false" data-stage-idx="3">
+                <button type="button" class="accordion-trigger w-full py-5 sm:py-7 grid grid-cols-12 gap-3 sm:gap-4 items-center text-left group">
+                  <span class="col-span-2 sm:col-span-1 font-mono text-xs text-kiln">04</span>
+                  <span class="col-span-8 sm:col-span-7 accordion-title-text font-serif text-2xl sm:text-3xl md:text-4xl text-stoneInk group-hover:translate-x-1.5 transition-all">Jejaring &amp; Kebanggaan Amuntai</span>
+                  <span class="hidden sm:block sm:col-span-3 font-mono text-[10px] uppercase tracking-[0.12em] text-clay text-right">Ekosistem</span>
+                  <span class="col-span-2 sm:col-span-1 text-right font-mono text-xl text-stoneInk accordion-icon">+</span>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-inner">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 pb-7 pt-1">
+                      <div class="sm:col-span-6 sm:col-start-2 text-sm sm:text-[15px] leading-relaxed text-stoneInk/80">
+                        Saat pengrajin ilung, lampit rotan, kayu, hingga pelaku UMKM kuliner &amp; kreatif Amuntai saling terhubung, tumbuhlah kolaborasi produk paket oleh-oleh, rujukan pemasok lokal, dan posisi tawar kolektif yang membanggakan Hulu Sungai Utara.
+                      </div>
+                      <div class="sm:col-span-4 sm:col-start-9 font-mono text-[10.5px] uppercase tracking-[0.12em] text-clay space-y-2 sm:border-l hairline-light sm:pl-5">
+                        <p>• Pameran pop-up kolektif</p>
+                        <p>• Kolaborasi lintas UMKM</p>
+                        <p>• Rujukan pemasok HSU</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 03: LAYAR KRIYA (PINNED 35MM FILM STRIP DI DESKTOP) ==================== -->
+    <section id="layar-kriya" data-spy-section="layar-kriya" data-spy-label="02 / Video & Promosi" class="bg-basalt text-limestone border-t hairline-dark">
+      <div id="layar-pin-wrapper" class="w-full py-16 sm:py-24 lg:py-20">
+        <!-- Header Layar Kriya -->
+        <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-14">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b hairline-dark pb-4 mb-8 sm:mb-10 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.15em] text-ash">
+            <span>02 / Video Profil &amp; Promosi Komunitas</span>
+            <div class="flex items-center gap-4">
+              <span id="reel-scroll-timecode" class="hidden sm:inline-flex items-center gap-2 text-limestone/80 tabular-nums">
+                <span class="w-1.5 h-1.5 rounded-full bg-kiln rec-dot"></span>
+                REEL 00:00 / 26:17
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
+            <div>
+              <h2 class="font-serif text-[clamp(2.8rem,6.8vw,5.8rem)] leading-[0.9] tracking-[-0.025em]">
+                Layar <em class="italic text-ash font-normal">UNGKAI</em>
+              </h2>
+              <p class="mt-3 text-[13.5px] sm:text-[15px] text-limestone/70 max-w-xl leading-relaxed">
+                Kegiatan produksi video profil UMKM dan pengrajin Amuntai yang kemudian disebarluaskan bersama lewat kanal promosi komunitas. <span class="text-kiln/90">Gulir ke bawah untuk menggeser pita film.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Perforasi Pita 35mm Atas (Tampil di Mode Strip Desktop) -->
+        <div id="sprocket-top" class="sprocket-bar w-full mb-4 opacity-80" aria-hidden="true"></div>
+
+        <!-- Viewport Film Strip / Grid -->
+        <div id="film-strip-viewport" class="w-full overflow-x-clip">
+          <div id="film-grid" class="mode-strip">
+            <!-- Diisi dinamis JS -->
+          </div>
+        </div>
+
+        <!-- Perforasi Pita 35mm Bawah & Progress Reel -->
+        <div id="sprocket-bottom" class="w-full mt-5">
+          <div class="sprocket-bar w-full opacity-80" aria-hidden="true"></div>
+          <div class="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-14 mt-3 flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.14em] text-ash">
+            <span>Gulir Pita →</span>
+            <div class="flex-1 h-[1px] bg-limestone/15 relative overflow-hidden">
+              <div id="reel-progress-bar" class="h-full bg-kiln w-0"></div>
+            </div>
+            <span id="reel-count-indicator" class="tabular-nums">06 Episode</span>
+          </div>
+        </div>
+
+        <!-- Strip CTA Ajukan Video Profil -->
+        <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-14 mt-14 sm:mt-16">
+          <div class="border-t border-b hairline-dark py-7 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-kiln mb-1">Slot Liputan &amp; Promosi Terbuka</p>
+              <p class="font-serif text-2xl sm:text-3xl text-limestone">Punya UMKM atau usaha kerajinan di Amuntai yang siap direkam &amp; dipromosikan bareng?</p>
+            </div>
+            <button type="button" data-open-join="video" data-magnetic="0.2" data-cursor="DAFTAR" class="btn-roll shrink-0 inline-flex items-center justify-center gap-3 bg-kiln text-limestone px-6 py-3.5 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] transition-colors" style="--btn-fill:#ECE7DD;">
+              <span class="roll-wrap"><span>Ajukan Video Profil</span><span class="text-stoneInk">Ajukan Sekarang</span></span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 04: MEJA TEMU (FOKUS UTAMA: FORUM DISKUSI & IDE) ==================== -->
+    <section id="meja-temu" data-spy-section="meja-temu" data-spy-label="03 / Tanya Jawab" class="bg-limestone text-stoneInk py-16 sm:py-24 lg:py-36 px-4 sm:px-6">
+      <div class="w-full max-w-2xl mx-auto">
+        <h2 class="font-serif text-[clamp(2.6rem,9vw,4.8rem)] leading-[0.95] mb-3">Meja <em class="italic text-kiln">Temu</em></h2>
+        <p class="text-[15px] text-stoneInk/75 mb-6">Tanya apa saja seputar UNGKAI dan usaha kriya. Siapa pun boleh bertanya dan menjawab.</p>
+        <p id="mt-demo" hidden class="mb-4 px-3 py-2 rounded-lg bg-kiln/15 text-[13px]">Mode demo: komentar belum tersimpan. Isi <code>API_URL</code> dengan URL Apps Script.</p>
+        <form id="mt-form" class="mt-box fade-up" autocomplete="off">
+          <input name="nama" class="mt-in" maxlength="40" placeholder="Nama Anda" required aria-label="Nama" />
+          <textarea name="isi" class="mt-in" rows="3" maxlength="500" placeholder="Tulis pertanyaan atau komentar..." required aria-label="Pesan"></textarea>
+          <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0" />
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <span id="mt-cc" class="font-mono text-[11px] text-clay">0 / 500</span>
+            <span id="mt-status" class="text-[13px] text-kilnDeep flex-1" aria-live="polite"></span>
+            <button type="submit" class="mt-btn">Kirim</button>
+          </div>
+        </form>
+        <div class="flex items-center justify-between mt-9 mb-1 font-mono text-[11px] uppercase tracking-[0.14em] text-clay"><span>Diskusi</span><span id="mt-count"></span></div>
+        <div id="mt-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 05: TIGA PENDIRI (PARALLAX ASIMETRIS + SPOTLIGHT) ==================== -->
+    <section id="pendiri" data-spy-section="pendiri" data-spy-label="04 / Pendiri" class="bg-basalt text-limestone py-16 sm:py-24 lg:py-36 px-4 sm:px-6 md:px-10 lg:px-14 border-t hairline-dark">
+      <div class="w-full max-w-[1440px] mx-auto">
+        <!-- Penanda Bab -->
+        <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-4 border-b hairline-dark pb-4 mb-10 sm:mb-20 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.15em] text-ash">
+          <span>04 / Di Balik UNGKAI</span>
+          <span>Tiga Pendiri Kolektif</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-12 lg:mb-20 items-end">
+          <div class="lg:col-span-7 fade-up">
+            <h2 class="font-serif text-[clamp(2.5rem,6vw,5.4rem)] leading-[0.94] tracking-[-0.025em]">
+              Tiga nama, satu <em class="italic text-kiln font-normal">tujuan</em> membesarkan UMKM Amuntai.
+            </h2>
+          </div>
+          <div class="lg:col-span-5 fade-up" style="transition-delay:120ms;">
+            <p class="text-[14px] sm:text-[15px] leading-relaxed text-limestone/70">
+              UNGKAI diinisiasi oleh <strong class="text-limestone font-medium">Hafiz</strong>, <strong class="text-limestone font-medium">Sa'id</strong>, dan <strong class="text-limestone font-medium">Riady</strong>. Visual potret dan pembagian peran bersifat sementara dan siap diperbarui dengan profil asli ketiganya.
+            </p>
+          </div>
+        </div>
+
+        <!-- Grid 3 Pendiri Responsif: 1 col (mobile), 2+1 center (tablet), 3 col staggered parallax (desktop) -->
+        <div id="founders-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 items-start">
+          <!-- Pendiri 01: Hafiz -->
+          <article class="founder-card group" data-tilt data-parallax-y="-22">
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-ash mb-3">
+              <span>Pendiri 01 / 03</span>
+              <span class="text-kiln scramble-hover" data-text="UGK—F01">UGK—F01</span>
+            </div>
+            <div class="relative overflow-hidden aspect-plate bg-charcoal border hairline-dark mb-5 clip-reveal">
+              <img
+                src="https://images.pexels.com/photos/15075136/pexels-photo-15075136.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="Representasi visual sementara Hafiz — kamera dokumenter di studio gelap"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x1066/1A1815/ECE7DD?text=HAFIZ';"
+                class="w-full h-full object-cover grayscale contrast-[1.12] brightness-[0.82] group-hover:grayscale-[20%] group-hover:scale-105 transition-all duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-obsidian/75 border border-limestone/20 font-mono text-[9px] uppercase tracking-[0.14em] text-limestone/85">
+                Visual Sementara
+              </span>
+              <div class="absolute bottom-4 left-4 right-4 font-serif text-4xl text-limestone/30 italic select-none">01</div>
+            </div>
+            <h3 class="font-serif text-4xl sm:text-5xl text-limestone tracking-tight group-hover:text-kiln transition-colors">Hafiz</h3>
+            <p class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-ash mt-1">Co-Founder · <span class="italic text-limestone/60">Peran dapat disesuaikan</span></p>
+            <p class="mt-4 text-sm leading-relaxed text-limestone/70 border-t hairline-dark pt-4">
+              “Setiap pengrajin di Amuntai punya cerita berharga. Tugas video profil hanya merekamnya jujur, lalu komunitas membantu suara itu sampai lebih jauh.”
+            </p>
+          </article>
+
+          <!-- Pendiri 02: Sa'id -->
+          <article class="founder-card group lg:mt-10" data-tilt data-parallax-y="18">
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-ash mb-3">
+              <span>Pendiri 02 / 03</span>
+              <span class="text-kiln scramble-hover" data-text="UGK—F02">UGK—F02</span>
+            </div>
+            <div class="relative overflow-hidden aspect-plate bg-charcoal border hairline-dark mb-5 clip-reveal">
+              <img
+                src="https://images.pexels.com/photos/30481729/pexels-photo-30481729.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="Representasi visual sementara Sa'id — kru sedang menyiapkan produksi film"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x1066/1A1815/ECE7DD?text=SA%27ID';"
+                class="w-full h-full object-cover grayscale contrast-[1.12] brightness-[0.82] group-hover:grayscale-[20%] group-hover:scale-105 transition-all duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-obsidian/75 border border-limestone/20 font-mono text-[9px] uppercase tracking-[0.14em] text-limestone/85">
+                Visual Sementara
+              </span>
+              <div class="absolute bottom-4 left-4 right-4 font-serif text-4xl text-limestone/30 italic select-none">02</div>
+            </div>
+            <h3 class="font-serif text-4xl sm:text-5xl text-limestone tracking-tight group-hover:text-kiln transition-colors">Sa'id</h3>
+            <p class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-ash mt-1">Co-Founder · <span class="italic text-limestone/60">Peran dapat disesuaikan</span></p>
+            <p class="mt-4 text-sm leading-relaxed text-limestone/70 border-t hairline-dark pt-4">
+              “Promosi bersama itu kuat, tapi forum bertukar idelah yang menyalakannya. Di meja diskusi, masalah satu UMKM bisa menemukan jalannya lewat pengalaman kawan lain.”
+            </p>
+          </article>
+
+          <!-- Pendiri 03: Riady -->
+          <article class="founder-card group sm:col-span-2 sm:max-w-md sm:mx-auto lg:col-span-1 lg:max-w-none lg:mx-0 lg:mt-20" data-tilt data-parallax-y="-34">
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-ash mb-3">
+              <span>Pendiri 03 / 03</span>
+              <span class="text-kiln scramble-hover" data-text="UGK—F03">UGK—F03</span>
+            </div>
+            <div class="relative overflow-hidden aspect-plate bg-charcoal border hairline-dark mb-5 clip-reveal">
+              <img
+                src="https://images.pexels.com/photos/16922985/pexels-photo-16922985.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="Representasi visual sementara Riady — perkakas pahat di atas bongkahan batu"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x1066/1A1815/ECE7DD?text=RIADY';"
+                class="w-full h-full object-cover grayscale contrast-[1.12] brightness-[0.82] group-hover:grayscale-[20%] group-hover:scale-105 transition-all duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-obsidian/75 border border-limestone/20 font-mono text-[9px] uppercase tracking-[0.14em] text-limestone/85">
+                Visual Sementara
+              </span>
+              <div class="absolute bottom-4 left-4 right-4 font-serif text-4xl text-limestone/30 italic select-none">03</div>
+            </div>
+            <h3 class="font-serif text-4xl sm:text-5xl text-limestone tracking-tight group-hover:text-kiln transition-colors">Riady</h3>
+            <p class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-ash mt-1">Co-Founder · <span class="italic text-limestone/60">Peran dapat disesuaikan</span></p>
+            <p class="mt-4 text-sm leading-relaxed text-limestone/70 border-t hairline-dark pt-4">
+              “UMKM Amuntai itu gagah kalau saling menopang. Kita ingin setiap orang bangga menyebut asal karyanya dari Hulu Sungai Utara.”
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 06: CTA MONUMENTAL & FOOTER ==================== -->
+    <section class="bg-obsidian text-limestone border-t hairline-dark px-4 sm:px-6 md:px-10 lg:px-14 pt-16 sm:pt-24 lg:pt-28 pb-8">
+      <div class="w-full max-w-[1440px] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 pb-14 sm:pb-24 border-b hairline-dark items-end">
+          <div class="lg:col-span-8 fade-up">
+            <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-kiln mb-3 sm:mb-4">Mari Tumbuh Bersama di UNGKAI</p>
+            <h2 class="font-serif text-[clamp(2.4rem,6.6vw,6rem)] leading-[0.93] tracking-[-0.025em]">
+              Bawa ide ke meja diskusi. Kita <em class="italic text-ash font-normal">rekam</em> &amp; promosikan bersama.
+            </h2>
+          </div>
+          <div class="lg:col-span-4 flex flex-col gap-3">
+            <button type="button" data-open-join="video" data-magnetic="0.12" class="btn-roll w-full py-4 px-5 sm:px-6 bg-kiln text-limestone hover:text-stoneInk font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] transition-colors flex items-center justify-between" style="--btn-fill:#ECE7DD;">
+              <span class="roll-wrap"><span>Ajukan Video Profil &amp; Promosi</span><span>Ajukan Sekarang</span></span>
+              <span>↗</span>
+            </button>
+            
+            <button type="button" id="copy-template-btn" class="w-full py-2.5 px-1 text-ash hover:text-limestone font-mono text-[10px] uppercase tracking-[0.13em] transition-colors text-left">
+              Salin format perkenalan untuk WhatsApp ⎘
+            </button>
+          </div>
+        </div>
+
+        <!-- Direktori Footer Responsif Aman di 320px -->
+        <div class="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-8 py-10 sm:py-12 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-ash">
+          <div class="space-y-2.5">
+            <p class="text-limestone mb-3">Navigasi</p>
+            <a href="#manifesto" class="block hover:text-kiln transition-colors">01 Manifesto</a>
+            <a href="#layar-kriya" class="block hover:text-kiln transition-colors">02 Video &amp; Promosi</a>
+            <a href="#meja-temu" class="block hover:text-kiln transition-colors">03 Tanya Jawab</a>
+            <a href="#pendiri" class="block hover:text-kiln transition-colors">04 Pendiri</a>
+          </div>
+          <div class="space-y-2.5">
+            <p class="text-limestone mb-3">Pendiri</p>
+            <p class="text-limestone/70">Hafiz</p>
+            <p class="text-limestone/70">Sa'id</p>
+            <p class="text-limestone/70">Riady</p>
+          </div>
+          <div class="space-y-2.5 min-w-0">
+            <p class="text-limestone mb-3">Kanal (Draft)</p>
+            <a href="#top" class="block hover:text-kiln transition-colors break-words">IG @ungkai.amuntai*</a>
+            <a href="#top" class="block hover:text-kiln transition-colors break-words">YouTube / Layar UNGKAI*</a>
+            <a href="#top" class="block hover:text-kiln transition-colors break-words">halo@ungkai.id*</a>
+          </div>
+          <div class="space-y-2.5">
+            <p class="text-limestone mb-3">Catatan</p>
+            <p class="normal-case font-sans text-xs leading-relaxed text-ash">
+              *Tanda bintang, jadwal agenda, dan contoh video profil merupakan kerangka awal yang siap diperbarui dengan data resmi UNGKAI Amuntai.
+            </p>
+          </div>
+        </div>
+
+        <!-- Wordmark Raksasa Penutup dengan Parallax Rise -->
+        <div class="overflow-hidden pt-4 border-t hairline-dark">
+          <div id="footer-wordmark-el" class="footer-wordmark font-serif text-center uppercase tracking-tight text-limestone select-none py-3 sm:py-5 will-change-transform">
+            Ung<span class="italic text-kiln">kai</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pt-4 font-mono text-[10px] uppercase tracking-[0.15em] text-ash/75 text-center sm:text-left">
+          <span>© 2026 UNGKAI — UMKM Nang Gagah, Kebanggaan Amuntai.</span>
+          <a href="#top" class="hover:text-limestone transition-colors">Kembali ke Atas ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: RUANG PEMUTARAN (SCREENING ROOM) ==================== -->
+  <div id="screening-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-obsidian/95 backdrop-blur-md p-4 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="screening-title">
+    <div class="relative w-full max-w-5xl bg-basalt border hairline-dark max-h-[92vh] overflow-y-auto">
+      <!-- Baris Atas Modal -->
+      <div class="flex items-center justify-between px-5 py-3.5 border-b hairline-dark font-mono text-[11px] uppercase tracking-[0.14em] text-ash">
+        <div class="flex items-center gap-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-kiln rec-dot"></span>
+          <span id="screening-code">UGK-001</span>
+          <span class="hidden sm:inline text-ash/50">|</span>
+          <span id="screening-category" class="hidden sm:inline">ANYAMAN ILUNG</span>
+        </div>
+        <button type="button" id="close-screening-btn" class="text-limestone hover:text-kiln transition-colors px-2 py-1" aria-label="Tutup ruang pemutaran">
+          Tutup [ESC] ✕
+        </button>
+      </div>
+
+      <!-- Layar Sinema Simulasi Dokumenter -->
+      <div class="relative aspect-cinema bg-obsidian overflow-hidden">
+        <img
+          id="screening-img"
+          src=""
+          alt=""
+          class="w-full h-full object-cover screening-active brightness-[0.82]"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-obsidian/35 pointer-events-none"></div>
+
+        <!-- Subtitle Simulasi Suara Bengkel -->
+        <div class="absolute bottom-14 sm:bottom-16 inset-x-4 sm:inset-x-10 text-center pointer-events-none">
+          <p id="screening-caption" class="inline-block bg-obsidian/65 px-4 py-1.5 font-serif italic text-lg sm:text-2xl text-limestone/95 tracking-wide">
+            “...”
+          </p>
+        </div>
+
+        <!-- Bar Kontrol Player Minimalis -->
+        <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5 flex items-center gap-4 bg-gradient-to-t from-obsidian to-transparent">
+          <button type="button" id="screening-play-toggle" class="font-mono text-[11px] uppercase tracking-[0.14em] text-limestone hover:text-kiln px-3 py-1 border border-limestone/30 shrink-0">
+            Jeda
+          </button>
+          <div class="flex-1 h-[2px] bg-limestone/25 relative overflow-hidden">
+            <div id="screening-progress" class="h-full bg-kiln w-0 transition-all duration-300 ease-linear"></div>
+          </div>
+          <span id="screening-time" class="font-mono text-[11px] text-limestone/80 tabular-nums shrink-0">00:00 / 03:54</span>
+        </div>
+
+        <!-- Pita Label Konsep -->
+        <span class="absolute top-3 right-3 px-2.5 py-1 bg-obsidian/70 border border-limestone/20 font-mono text-[9px] uppercase tracking-[0.16em] text-ash">
+          Pratinjau Konsep Visual · Siap Dipasang Embed YouTube/Vimeo
+        </span>
+      </div>
+
+      <!-- Informasi Film & Navigasi Episode -->
+      <div class="p-5 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-8 space-y-3">
+          <h3 id="screening-title" class="font-serif text-3xl sm:text-5xl text-limestone leading-tight"></h3>
+          <p id="screening-artisan" class="font-mono text-[11px] uppercase tracking-[0.14em] text-kiln"></p>
+          <p id="screening-synopsis" class="text-sm sm:text-[15px] leading-relaxed text-limestone/75 pt-2"></p>
+        </div>
+        <div class="md:col-span-4 border-t md:border-t-0 md:border-l hairline-dark pt-5 md:pt-0 md:pl-6 flex flex-col justify-between gap-6">
+          <div class="space-y-2.5 font-mono text-[11px] uppercase tracking-[0.12em]">
+            <div class="flex justify-between gap-2"><span class="text-ash">Durasi</span><span id="screening-duration" class="text-limestone"></span></div>
+            <div class="flex justify-between gap-2"><span class="text-ash">Lokasi</span><span id="screening-location" class="text-limestone"></span></div>
+            <div class="flex justify-between gap-2"><span class="text-ash">Format</span><span class="text-limestone">Video Profil 16:9</span></div>
+            <div class="flex justify-between gap-2"><span class="text-ash">Komunitas</span><span class="text-limestone">UNGKAI</span></div>
+          </div>
+
+          <div class="space-y-2.5">
+            <button type="button" id="screening-request-btn" class="w-full py-3 bg-kiln hover:bg-kilnDeep text-limestone font-mono text-[11px] uppercase tracking-[0.14em] transition-colors">
+              Ingin Format Serupa untuk UMKM Anda?
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="prev-film-btn" class="py-2.5 border hairline-dark hover:border-limestone font-mono text-[10px] uppercase tracking-[0.14em] text-limestone transition-colors">
+                ← Sebelumnya
+              </button>
+              <button type="button" id="next-film-btn" class="py-2.5 border hairline-dark hover:border-limestone font-mono text-[10px] uppercase tracking-[0.14em] text-limestone transition-colors">
+                Berikutnya →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GABUNG / AJUKAN VIDEO PROFIL ==================== -->
+  <div id="join-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-obsidian/90 backdrop-blur-md p-4" role="dialog" aria-modal="true" aria-labelledby="join-modal-title">
+    <div class="w-full max-w-xl bg-basalt text-limestone border hairline-dark p-6 sm:p-8 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b hairline-dark pb-4 mb-6">
+        <div>
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-kiln">UNGKAI · Amuntai, HSU</p>
+          <h3 id="join-modal-title" class="font-serif text-3xl sm:text-4xl text-limestone">Bergabung &amp; Ajukan Cerita</h3>
+        </div>
+        <button type="button" id="close-join-btn" class="font-mono text-xs uppercase tracking-[0.14em] text-ash hover:text-limestone">Tutup ✕</button>
+      </div>
+
+      <!-- Form -->
+      <form id="join-form" class="space-y-4">
+        <input type="hidden" id="join-type" value="video" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="j-name" class="block font-mono text-[10px] uppercase tracking-[0.14em] text-ash mb-1.5">Nama Lengkap</label>
+            <input id="j-name" type="text" required placeholder="Nama pemilik / perwakilan" class="w-full bg-charcoal border hairline-dark focus:border-kiln px-3 py-2.5 text-sm text-limestone focus:outline-none" />
+          </div>
+          <div>
+            <label for="j-brand" class="block font-mono text-[10px] uppercase tracking-[0.14em] text-ash mb-1.5">Nama Usaha</label>
+            <input id="j-brand" type="text" required placeholder="Mis. Anyaman Ilung Banyu Hirang" class="w-full bg-charcoal border hairline-dark focus:border-kiln px-3 py-2.5 text-sm text-limestone focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="j-craft" class="block font-mono text-[10px] uppercase tracking-[0.14em] text-ash mb-1.5">Bidang Usaha</label>
+            <input id="j-craft" type="text" required placeholder="Tulis bidang usaha Anda" class="w-full bg-charcoal border hairline-dark focus:border-kiln px-3 py-2.5 text-sm text-limestone focus:outline-none" />
+          </div>
+          <div>
+            <label for="j-contact" class="block font-mono text-[10px] uppercase tracking-[0.14em] text-ash mb-1.5">WhatsApp / Instagram</label>
+            <input id="j-contact" type="text" required placeholder="08xx / @akunanda" class="w-full bg-charcoal border hairline-dark focus:border-kiln px-3 py-2.5 text-sm text-limestone focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label for="j-note" id="j-note-label" class="block font-mono text-[10px] uppercase tracking-[0.14em] text-ash mb-1.5">Cerita Singkat yang Ingin Dibagikan</label>
+          <textarea id="j-note" rows="3" required placeholder="Ceritakan sedikit tentang usaha atau karya Anda..." class="w-full bg-charcoal border hairline-dark focus:border-kiln px-3 py-2.5 text-sm text-limestone focus:outline-none"></textarea>
+        </div>
+        <input id="j-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0" />
+        <button id="join-submit-btn" type="submit" class="w-full py-3.5 bg-kiln hover:bg-kilnDeep disabled:opacity-60 disabled:cursor-not-allowed text-limestone font-mono text-[11px] uppercase tracking-[0.14em] transition-colors">
+          Kirim Pengajuan
+        </button>
+      </form>
+
+      <!-- Konfirmasi Inline (tanpa alert) -->
+      <div id="join-success" class="hidden py-6 space-y-4 text-center">
+        <div class="w-12 h-12 mx-auto rounded-full border border-kiln text-kiln flex items-center justify-center font-mono text-lg">✓</div>
+        <h4 class="font-serif text-3xl text-limestone">Catatan Anda Sudah Kami Terima</h4>
+        <p class="text-sm text-ash max-w-sm mx-auto leading-relaxed">
+          Nomor referensi: <span id="join-ticket" class="font-mono text-limestone"></span>. Tim Hafiz, Sa'id, &amp; Riady akan menindaklanjuti pengajuan ini lewat kontak yang Anda berikan.
+        </p>
+        <button type="button" id="join-reset-btn" class="inline-flex border hairline-dark hover:border-limestone px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-limestone">
+          Tutup Jendela
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Ringkas (Pengganti alert) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[140] pointer-events-none opacity-0 translate-y-4 transition-all duration-300 bg-kiln text-limestone px-5 py-3 font-mono text-[11px] uppercase tracking-[0.14em] shadow-xl border border-limestone/20" role="status" aria-live="polite">
+    Tersalin.
+  </div>
+
+  <!-- ==================== JAVASCRIPT APLIKASI ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      /* ------------------------------------------------------------------
+         1. DATA ARSIP VIDEO PROFIL & TAHAPAN KERANGKA KERJA
+      ------------------------------------------------------------------ */
+      const FILMS = [
+        {
+          id: 'ep-01',
+          code: 'UGK—001',
+          title: 'Serat Rawa Menjadi Karya Bernilai',
+          artisan: 'Contoh: Perajin Anyaman Ilung',
+          category: 'Anyaman Ilung',
+          duration: '03:54',
+          durationSec: 234,
+          location: 'Amuntai Selatan, HSU',
+          img: 'https://images.pexels.com/photos/29153621/pexels-photo-29153621.jpeg?auto=compress&cs=tinysrgb&w=1200',
+          caption: '“Ilung yang dulu dianggap gulma sungai, di tangan sabar berubah jadi tas yang dibanggakan.”',
+          synopsis: 'Video profil singkat yang memperlihatkan proses penjemuran, penguliran, hingga anyaman eceng gondok khas Hulu Sungai Utara—lalu dipromosikan serentak melalui jejaring anggota UNGKAI.'
+        },
+        {
+          id: 'ep-02',
+          code: 'UGK—002',
+          title: 'Jalinan Rotan di Teras Rumah',
+          artisan: 'Contoh: Pengrajin Lampit Rotan',
+          category: 'Lampit Rotan',
+          duration: '05:02',
+          durationSec: 302,
+          location: 'Kota Amuntai, HSU',
+          img: 'https://images.pexels.com/photos/37444929/pexels-photo-37444929.jpeg?auto=compress&cs=tinysrgb&w=1200',
+          caption: '“Satu lembar lampit rotan menyimpan sabar dan warisan tangan dari Amuntai.”',
+          synopsis: 'Mengenal dekat ketelitian merangkai bilah rotan dengan benang hingga menjadi alas duduk tradisional khas Amuntai, lengkap dengan diskusi forum soal regenerasi perajin dan promosi digital.'
+        },
+        {
+          id: 'ep-03',
+          code: 'UGK—003',
+          title: 'Tikar Purun dari Tepi Lahan Basah',
+          artisan: 'Contoh: Kelompok Anyam Purun',
+          category: 'Anyaman Purun',
+          duration: '04:18',
+          durationSec: 258,
+          location: 'Hulu Sungai Utara',
+          img: 'https://images.pexels.com/photos/33428341/pexels-photo-33428341.jpeg?auto=compress&cs=tinysrgb&w=1200',
+          caption: '“Setiap simpul adalah waktu yang tidak bisa dipotong oleh mesin.”',
+          synopsis: 'Dokumentasi pengolahan purun rawa menjadi produk kekinian seperti tas dan wadah ramah lingkungan, berawal dari hasil bertukar ide desain kemasan di forum Meja Temu.'
+        },
+        {
+          id: 'ep-04',
+          code: 'UGK—004',
+          title: 'Menunggu Tungku Padam',
+          artisan: 'Contoh: Dapur Tanah & Gerabah',
+          category: 'Tanah Liat',
+          duration: '04:41',
+          durationSec: 281,
+          location: 'Hulu Sungai Utara',
+          img: 'https://images.pexels.com/photos/30147980/pexels-photo-30147980.jpeg?auto=compress&cs=tinysrgb&w=1200',
+          caption: '“Tangan kotor oleh tanah tidak apa-apa, asal bentuknya tenang saat dibakar.”',
+          synopsis: 'Perjalanan segumpal tanah basah hingga keluar dari tungku pembakaran, mengangkat pentingnya cerita proses agar produk lokal tidak ditawar murah saat masuk pasar daring.'
+        },
+        {
+          id: 'ep-05',
+          code: 'UGK—005',
+          title: 'Jejak Malam di Selembar Kain',
+          artisan: 'Contoh: Perajin Kain & Pewarna Alam',
+          category: 'Tekstil',
+          duration: '03:27',
+          durationSec: 207,
+          location: 'Kalimantan Selatan',
+          img: 'https://images.pexels.com/photos/35243569/pexels-photo-35243569.jpeg?auto=compress&cs=tinysrgb&w=1200',
+          caption: '“Warna alami berubah mengikuti musim. Di situlah letak kejujuran kain tangan.”',
+          synopsis: 'Potret ketelitian menggambar dan mencelup kain khas Banua. Potongan video vertikalnya dirancang untuk memudahkan kolaborasi promosi lintas akun anggota UNGKAI.'
+        },
+        {
+          id: 'ep-06',
+          code: 'UGK—006',
+          title: 'Sisa Pahat & Karakter Bahan Lokal',
+          artisan: 'Contoh: Bengkel Ukir & Kayu',
+          category: 'Kayu & Ukir',
+          duration: '04:55',
+          durationSec: 295,
+          location: 'Amuntai, HSU',
+          img: 'https://images.pexels.com/photos/5312203/pexels-photo-5312203.jpeg?auto=compress&cs=tinysrgb&w=1200',
+          caption: '“Karya yang kuat lahir dari keberanian menjaga detail hingga akhir.”',
+          synopsis: 'Refleksi tentang ketekunan mengolah bahan alam menjadi benda pakai tahan lama—semangat yang menyatukan UMKM Nang Gagah, Kebanggaan Amuntai.'
+        }
+      ];
+
+      const FRAMEWORK_STAGES = [
+        {
+          step: 'Tahap 01 / 04',
+          num: '01',
+          title: 'Forum Diskusi & Ide',
+          img: 'https://images.pexels.com/photos/36489533/pexels-photo-36489533.jpeg?auto=compress&cs=tinysrgb&w=1000'
+        },
+        {
+          step: 'Tahap 02 / 04',
+          num: '02',
+          title: 'Pembuatan Video Profil',
+          img: 'https://images.pexels.com/photos/15075136/pexels-photo-15075136.jpeg?auto=compress&cs=tinysrgb&w=1000'
+        },
+        {
+          step: 'Tahap 03 / 04',
+          num: '03',
+          title: 'Promosi Komunitas',
+          img: 'https://images.pexels.com/photos/37444929/pexels-photo-37444929.jpeg?auto=compress&cs=tinysrgb&w=1000'
+        },
+        {
+          step: 'Tahap 04 / 04',
+          num: '04',
+          title: 'Jejaring Amuntai',
+          img: 'https://images.pexels.com/photos/29153621/pexels-photo-29153621.jpeg?auto=compress&cs=tinysrgb&w=1000'
+        }
+      ];
+
+      /* ------------------------------------------------------------------
+         3. STATE & UTILITAS UMUM
+      ------------------------------------------------------------------ */
+      
+      let activeFilmCategory = 'Semua';
+      let activeFilmView = window.innerWidth >= 1024 ? 'strip' : 'grid';
+      
+      let currentFilmIndex = 0;
+      
+
+      let lenisInstance = null;
+      let horizontalST = null;
+      let scrollVelocity = 0;
+
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function lockPageScroll(lock) {
+        document.body.style.overflow = lock ? 'hidden' : '';
+        if (lenisInstance) {
+          lock ? lenisInstance.stop() : lenisInstance.start();
+        }
+      }
+
+      // Toast non-blocking pengganti alert()
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-4');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      /* ------------------------------------------------------------------
+         4. SUARA TAKTIL OPSIONAL (TONE.JS)
+      ------------------------------------------------------------------ */
+      let soundEnabled = false;
+      let synthClick = null;
+      async function toggleSound() {
+        const btn = document.getElementById('sound-toggle');
+        const label = document.getElementById('sound-label');
+        try {
+          if (!soundEnabled) {
+            if (window.Tone) {
+              await Tone.start();
+              if (!synthClick) {
+                synthClick = new Tone.MembraneSynth({
+                  pitchDecay: 0.04,
+                  octaves: 2,
+                  envelope: { attack: 0.004, decay: 0.14, sustain: 0, release: 0.08 }
+                }).toDestination();
+                synthClick.volume.value = -18;
+              }
+            }
+            soundEnabled = true;
+            if (label) label.textContent = 'Suara: Hidup';
+            if (btn) btn.setAttribute('aria-pressed', 'true');
+            playStoneTick('C2');
+            showToast('Efek suara taktil diaktifkan');
+          } else {
+            soundEnabled = false;
+            if (label) label.textContent = 'Suara: Mati';
+            if (btn) btn.setAttribute('aria-pressed', 'false');
+            showToast('Efek suara dimatikan');
+          }
+        } catch (err) {
+          soundEnabled = false;
+        }
+      }
+
+      function playStoneTick(note = 'G1') {
+        if (!soundEnabled || !synthClick) return;
+        try { synthClick.triggerAttackRelease(note, '16n'); } catch (e) {}
+      }
+
+      /* ------------------------------------------------------------------
+         5. PRELOADER & JAM LANGSUNG WITA
+      ------------------------------------------------------------------ */
+      function initPreloader() {
+        const preloader = document.getElementById('preloader');
+        const percentEl = document.getElementById('preloader-percent');
+        const barEl = document.getElementById('preloader-bar');
+        const heroWrap = document.getElementById('hero-headline-wrap');
+
+        if (prefersReducedMotion) {
+          if (preloader) preloader.classList.add('is-done');
+          if (heroWrap) heroWrap.classList.add('is-revealed');
+          document.querySelectorAll('#hero-headline-wrap .fade-up').forEach((el) => el.classList.add('in-view'));
+          return;
+        }
+
+        let val = 0;
+        const step = () => {
+          val += Math.floor(Math.random() * 18) + 12;
+          if (val >= 100) {
+            val = 100;
+            if (percentEl) percentEl.textContent = '100';
+            if (barEl) barEl.style.width = '100%';
+            setTimeout(() => {
+              if (preloader) preloader.classList.add('is-done');
+              if (heroWrap) heroWrap.classList.add('is-revealed');
+              document.querySelectorAll('#hero-headline-wrap .fade-up').forEach((el) => el.classList.add('in-view'));
+              if (window.ScrollTrigger) ScrollTrigger.refresh();
+            }, 190);
+            return;
+          }
+          if (percentEl) percentEl.textContent = String(val).padStart(3, '0');
+          if (barEl) barEl.style.width = val + '%';
+          setTimeout(step, 46);
+        };
+        step();
+      }
+
+      function initClock() {
+        const el = document.getElementById('live-clock');
+        if (!el) return;
+        const update = () => {
+          try {
+            const formatted = new Intl.DateTimeFormat('id-ID', {
+              timeZone: 'Asia/Makassar',
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hour12: false
+            }).format(new Date()).replace(/\./g, ':');
+            el.textContent = formatted + ' WITA';
+          } catch (e) { el.textContent = 'WITA'; }
+        };
+        update();
+        setInterval(update, 1000);
+      }
+
+      /* ------------------------------------------------------------------
+         6. INISIALISASI LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER
+      ------------------------------------------------------------------ */
+      function initLenisAndGSAP() {
+        // Tandai elemen modal agar tidak dicegat smooth scroll Lenis
+        ['mobile-menu', 'screening-modal', 'thread-drawer', 'new-thread-modal', 'join-modal'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute('data-lenis-prevent', '');
+        });
+        const drawerBody = document.querySelector('#thread-drawer aside > div.overflow-y-auto');
+        if (drawerBody) drawerBody.setAttribute('data-lenis-prevent', '');
+
+        // Fail-safe jika library animasi gagal dimuat
+        if (prefersReducedMotion || !window.gsap || !window.ScrollTrigger) {
+          document.documentElement.classList.add('no-anim');
+          document.querySelectorAll('.fade-up, .clip-reveal').forEach((el) => el.classList.add('in-view'));
+          return;
+        }
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Aktifkan Lenis Smooth Scroll
+        if (window.Lenis) {
+          // Di dalam iframe (Google Sites) wheel dibiarkan native agar scroll pasti jalan
+          const embedded = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+          lenisInstance = new Lenis({
+            duration: 1.15,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: !embedded,
+            wheelMultiplier: 0.95,
+            touchMultiplier: 1.4
+          });
+
+          lenisInstance.on('scroll', (e) => {
+            scrollVelocity = e.velocity || 0;
+            ScrollTrigger.update();
+          });
+
+          gsap.ticker.add((time) => {
+            lenisInstance.raf(time * 1000);
+          });
+          gsap.ticker.lagSmoothing(0);
+        }
+
+        // Smooth anchor navigation via Lenis
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener('click', (e) => {
+            const href = anchor.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = href === '#top' ? 0 : document.querySelector(href);
+            if (target !== null && target !== undefined && lenisInstance) {
+              e.preventDefault();
+              setTimeout(() => lenisInstance.scrollTo(target, { offset: href === '#top' ? 0 : -12, duration: 1.15, force: true }), 0);
+            }
+          });
+        });
+
+        // Koreografi Global Berbasis Scroll
+        setupManifestoWordScrub();
+        setupKineticMarquee();
+        setupScrollChoreography();
+      }
+
+      /* Kata-demi-kata manifesto menyala saat di-scroll */
+      function setupManifestoWordScrub() {
+        const heading = document.getElementById('manifesto-scrub-text');
+        if (!heading || !window.gsap || !window.ScrollTrigger) return;
+
+        // Bungkus teks menjadi span .scrub-word tanpa merusak tag <em>
+        const nodes = Array.from(heading.childNodes);
+        heading.innerHTML = '';
+        nodes.forEach((node) => {
+          if (node.nodeType === 3) {
+            node.textContent.split(/(\s+)/).forEach((part) => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                heading.appendChild(document.createTextNode(part));
+              } else {
+                const span = document.createElement('span');
+                span.className = 'scrub-word';
+                span.textContent = part;
+                heading.appendChild(span);
+              }
+            });
+          } else if (node.nodeType === 1) {
+            const clone = node.cloneNode(false);
+            clone.classList.add('scrub-word');
+            clone.textContent = node.textContent;
+            heading.appendChild(clone);
+          }
+        });
+
+        gsap.to('#manifesto-scrub-text .scrub-word', {
+          opacity: 1,
+          stagger: 0.08,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#manifesto-scrub-text',
+            start: 'top 82%',
+            end: 'bottom 44%',
+            scrub: 0.45
+          }
+        });
+      }
+
+      /* Marquee tak terbatas dengan respons kecepatan scroll */
+      function setupKineticMarquee() {
+        const track = document.getElementById('velocity-marquee');
+        if (!track) return;
+        let xPercent = 0;
+        let dir = -1;
+        let paused = false;
+
+        track.parentElement.addEventListener('mouseenter', () => { paused = true; });
+        track.parentElement.addEventListener('mouseleave', () => { paused = false; });
+
+        gsap.ticker.add(() => {
+          if (paused) return;
+          const boost = Math.min(Math.abs(scrollVelocity) * 0.02, 0.22);
+          if (Math.abs(scrollVelocity) > 0.4) {
+            dir = scrollVelocity > 0 ? -1 : 1;
+          }
+          xPercent += (0.024 + boost) * dir;
+          if (xPercent <= -50) xPercent += 50;
+          if (xPercent >= 0) xPercent -= 50;
+          const skew = Math.max(-4, Math.min(4, scrollVelocity * 0.14));
+          track.style.transform = `translate3d(${xPercent}%, 0, 0) skewX(${skew}deg)`;
+          scrollVelocity *= 0.92;
+        });
+      }
+
+      /* Koreografi ScrollTrigger Responsif via matchMedia */
+      function setupScrollChoreography() {
+        const mm = gsap.matchMedia();
+
+        // 1. Desktop (>= 1024px): Aperture Expanding Hero, Rotasi Segel, Staggered Parallax Pendiri, Footer Rise
+        mm.add('(min-width: 1024px)', () => {
+          gsap.fromTo(
+            '#hero-aperture-frame',
+            { scale: 0.9, clipPath: 'inset(0% 5% 0% 5% round 4px)' },
+            {
+              scale: 1,
+              clipPath: 'inset(0% 0% 0% 0% round 0px)',
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#hero-aperture-stage',
+                start: 'top 88%',
+                end: 'center 42%',
+                scrub: 0.5
+              }
+            }
+          );
+
+          gsap.to('#hero-parallax-img', {
+            yPercent: 12,
+            scale: 1.12,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#hero-aperture-stage',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true
+            }
+          });
+
+          gsap.to('#hero-scroll-seal', {
+            rotate: 220,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#hero-section',
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.4
+            }
+          });
+
+          document.querySelectorAll('[data-parallax-y]').forEach((el) => {
+            const delta = parseFloat(el.getAttribute('data-parallax-y')) || 0;
+            gsap.fromTo(
+              el,
+              { y: -delta * 0.5 },
+              {
+                y: delta,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: '#founders-grid',
+                  start: 'top bottom',
+                  end: 'bottom top',
+                  scrub: 0.6
+                }
+              }
+            );
+          });
+
+          gsap.fromTo(
+            '#footer-wordmark-el',
+            { yPercent: 42, opacity: 0.25 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#footer-wordmark-el',
+                start: 'top 100%',
+                end: 'top 62%',
+                scrub: 0.5
+              }
+            }
+          );
+        });
+
+        // 2. Semua ukuran layar: Counter angka roll + Parallax tipis gambar hero
+        mm.add('(max-width: 1023px)', () => {
+          gsap.to('#hero-parallax-img', {
+            yPercent: 7,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#hero-aperture-stage',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true
+            }
+          });
+        });
+
+        // Animasi counter angka statistik
+        document.querySelectorAll('.counter-roll').forEach((el) => {
+          const target = parseInt(el.getAttribute('data-count-to'), 10) || 0;
+          const pad = parseInt(el.getAttribute('data-pad'), 10) || 2;
+          const obj = { v: 0 };
+          ScrollTrigger.create({
+            trigger: el,
+            start: 'top 88%',
+            once: true,
+            onEnter: () => {
+              gsap.to(obj, {
+                v: target,
+                duration: 0.9,
+                ease: 'power3.out',
+                onUpdate: () => {
+                  el.textContent = String(Math.round(obj.v)).padStart(pad, '0');
+                }
+              });
+            }
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         7. KURSOR DUA LAPIS, MAGNETIC, TILT & TEXT SCRAMBLE (DESKTOP)
+      ------------------------------------------------------------------ */
+      function initMicroInteractions() {
+        // Kursor dua lapis + Efek magnetik hanya untuk fine pointer (mouse/trackpad)
+        if (isFinePointer && !prefersReducedMotion) {
+          const dot = document.getElementById('cursor-dot');
+          const ring = document.getElementById('cursor-ring');
+          const ringText = document.getElementById('cursor-ring-text');
+          if (dot && ring && ringText) {
+            document.body.classList.add('has-custom-cursor');
+            let mx = window.innerWidth / 2;
+            let my = window.innerHeight / 2;
+            let rx = mx;
+            let ry = my;
+
+            window.addEventListener('mousemove', (e) => {
+              mx = e.clientX;
+              my = e.clientY;
+              dot.style.left = mx + 'px';
+              dot.style.top = my + 'px';
+              dot.style.opacity = '1';
+              ring.style.opacity = '1';
+            });
+
+            const loop = () => {
+              rx += (mx - rx) * 0.16;
+              ry += (my - ry) * 0.16;
+              ring.style.left = rx + 'px';
+              ring.style.top = ry + 'px';
+              requestAnimationFrame(loop);
+            };
+            loop();
+
+            document.addEventListener('mouseover', (e) => {
+              const labeled = e.target.closest('[data-cursor]');
+              const clickable = e.target.closest('a, button');
+              if (labeled) {
+                ring.classList.add('is-labeled');
+                ring.classList.remove('is-pointer');
+                ringText.textContent = labeled.getAttribute('data-cursor');
+                ringText.classList.remove('hidden');
+                dot.style.transform = 'translate(-50%, -50%) scale(0)';
+              } else if (clickable) {
+                ring.classList.remove('is-labeled');
+                ring.classList.add('is-pointer');
+                ringText.classList.add('hidden');
+                dot.style.transform = 'translate(-50%, -50%) scale(1)';
+              } else {
+                ring.classList.remove('is-labeled', 'is-pointer');
+                ringText.classList.add('hidden');
+                dot.style.transform = 'translate(-50%, -50%) scale(1)';
+              }
+            });
+          }
+
+          // Magnetic pull halus
+          document.querySelectorAll('[data-magnetic]').forEach((el) => {
+            const strength = parseFloat(el.getAttribute('data-magnetic')) || 0.2;
+            el.addEventListener('mousemove', (e) => {
+              const rect = el.getBoundingClientRect();
+              const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
+              const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
+              el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+            });
+            el.addEventListener('mouseleave', () => {
+              el.style.transform = 'translate3d(0, 0, 0)';
+              el.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
+            });
+            el.addEventListener('mouseenter', () => {
+              el.style.transition = 'transform 0.12s linear';
+            });
+          });
+
+          // Gentle 3D tilt pada kartu pendiri
+          document.querySelectorAll('[data-tilt]').forEach((card) => {
+            card.addEventListener('mousemove', (e) => {
+              const r = card.getBoundingClientRect();
+              const px = (e.clientX - r.left) / r.width - 0.5;
+              const py = (e.clientY - r.top) / r.height - 0.5;
+              window.gsap && gsap.to(card, { rotationY: px * 9, rotationX: -py * 7, transformPerspective: 900, duration: .4 });
+            });
+            card.addEventListener('mouseleave', () => {
+              window.gsap && gsap.to(card, { rotationY: 0, rotationX: 0, duration: .7, ease: 'elastic.out(1,.5)' });
+            });
+          });
+        }
+
+        // Scramble mono code micro-effect saat hover
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789—';
+        document.querySelectorAll('.scramble-hover').forEach((el) => {
+          const original = el.getAttribute('data-text') || el.textContent;
+          el.closest('article')?.addEventListener('mouseenter', () => {
+            let iter = 0;
+            clearInterval(el._scrambleTimer);
+            el._scrambleTimer = setInterval(() => {
+              el.textContent = original
+                .split('')
+                .map((c, idx) => (idx < iter ? original[idx] : chars[Math.floor(Math.random() * chars.length)]))
+                .join('');
+              if (iter >= original.length) clearInterval(el._scrambleTimer);
+              iter += 0.55;
+            }, 32);
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         8. SCROLL HEADER, PROGRESS BAR, CHAPTER SPY & OBSERVERS
+      ------------------------------------------------------------------ */
+      function initObserversAndSpy() {
+        const header = document.getElementById('site-header');
+        const progress = document.getElementById('scroll-progress');
+        const spyPill = document.getElementById('chapter-spy');
+        const spyLabel = document.getElementById('chapter-spy-label');
+        const spyPct = document.getElementById('chapter-spy-pct');
+        const sections = Array.from(document.querySelectorAll('[data-spy-section]'));
+        const navLinks = Array.from(document.querySelectorAll('[data-spy-link]'));
+
+        const onScroll = () => {
+          const y = window.scrollY;
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const ratio = docH > 0 ? Math.min(Math.max(y / docH, 0), 1) : 0;
+
+          if (progress) progress.style.transform = `scaleX(${ratio})`;
+          if (spyPct) spyPct.textContent = String(Math.round(ratio * 100)).padStart(2, '0') + '%';
+
+          if (spyPill) {
+            if (y > 220) {
+              spyPill.classList.remove('opacity-0', 'pointer-events-none');
+              spyPill.classList.add('opacity-100');
+            } else {
+              spyPill.classList.add('opacity-0', 'pointer-events-none');
+              spyPill.classList.remove('opacity-100');
+            }
+          }
+
+          if (header) {
+            if (y > 36) {
+              header.classList.add('bg-obsidian/90', 'backdrop-blur-md', 'hairline-dark');
+              header.classList.remove('border-transparent');
+            } else {
+              header.classList.remove('bg-obsidian/90', 'backdrop-blur-md', 'hairline-dark');
+              header.classList.add('border-transparent');
+            }
+          }
+
+          // Update active section indicator
+          let active = sections[0];
+          for (const sec of sections) {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top <= window.innerHeight * 0.42) active = sec;
+          }
+          if (active && spyLabel) {
+            spyLabel.textContent = active.getAttribute('data-spy-label') || '';
+            const activeId = active.getAttribute('data-spy-section');
+            navLinks.forEach((lnk) => {
+              lnk.classList.toggle('is-active', lnk.getAttribute('data-spy-link') === activeId);
+            });
+          }
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        document.querySelectorAll('.fade-up, .clip-reveal').forEach((el) => revealObserver.observe(el));
+
+        // Fail-safe agar tak pernah macet invisible setelah 2.4 detik
+        setTimeout(() => {
+          document.querySelectorAll('.fade-up, .clip-reveal').forEach((el) => {
+            const r = el.getBoundingClientRect();
+            if (r.top < window.innerHeight * 1.1) el.classList.add('in-view');
+          });
+        }, 2400);
+      }
+
+      /* ------------------------------------------------------------------
+         9. ACCORDION KERANGKA KERJA + PREVIEW FOTO STICKY
+      ------------------------------------------------------------------ */
+      function initAccordion() {
+        const items = document.querySelectorAll('#framework-accordion .accordion-item');
+        const imgEl = document.getElementById('framework-preview-img');
+        const stepEl = document.getElementById('framework-preview-step');
+        const titleEl = document.getElementById('framework-preview-title');
+        const numEl = document.getElementById('framework-preview-num');
+
+        function swapPreview(idx) {
+          const st = FRAMEWORK_STAGES[idx];
+          if (!st || !imgEl) return;
+          if (imgEl.getAttribute('data-active-idx') === String(idx)) return;
+          imgEl.setAttribute('data-active-idx', String(idx));
+          imgEl.style.opacity = '0.25';
+          imgEl.style.transform = 'scale(1.06)';
+          setTimeout(() => {
+            imgEl.src = st.img;
+            imgEl.alt = `${st.step}: ${st.title}`;
+            if (stepEl) stepEl.textContent = st.step;
+            if (titleEl) titleEl.textContent = st.title;
+            if (numEl) numEl.textContent = st.num;
+            imgEl.style.opacity = '1';
+            imgEl.style.transform = 'scale(1)';
+          }, 180);
+        }
+
+        items.forEach((item) => {
+          const btn = item.querySelector('.accordion-trigger');
+          const icon = item.querySelector('.accordion-icon');
+          const idx = parseInt(item.getAttribute('data-stage-idx'), 10) || 0;
+
+          item.addEventListener('mouseenter', () => {
+            if (isFinePointer) swapPreview(idx);
+          });
+
+          if (!btn) return;
+          btn.addEventListener('click', () => {
+            const isOpen = item.getAttribute('data-open') === 'true';
+            items.forEach((other) => {
+              other.setAttribute('data-open', 'false');
+              const oIcon = other.querySelector('.accordion-icon');
+              if (oIcon) oIcon.textContent = '+';
+            });
+            if (!isOpen) {
+              item.setAttribute('data-open', 'true');
+              if (icon) icon.textContent = '−';
+              swapPreview(idx);
+              playStoneTick('A1');
+            }
+            if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 420);
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         10. LAYAR KRIYA: FILM STRIP HORIZONTAL PIN (DESKTOP) & GRID RESPONSIF
+      ------------------------------------------------------------------ */
+      function renderFilmFilters() {
+        const container = document.getElementById('film-filters');
+        if (!container) return;
+        const categories = ['Semua', ...new Set(FILMS.map((f) => f.category))];
+        container.innerHTML = categories
+          .map((cat) => {
+            const active = cat === activeFilmCategory;
+            return `<button type="button" data-film-cat="${escapeHTML(cat)}" class="shrink-0 whitespace-nowrap px-3.5 py-2 border transition-colors ${
+              active
+                ? 'bg-kiln border-kiln text-limestone'
+                : 'border-limestone/20 text-ash hover:border-limestone hover:text-limestone'
+            }">${escapeHTML(cat)}</button>`;
+          })
+          .join('');
+
+        container.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeFilmCategory = btn.getAttribute('data-film-cat') || 'Semua';
+            playStoneTick('C2');
+            renderFilmFilters();
+            renderFilmGrid();
+          });
+        });
+      }
+
+      let stripRAF = 0, stripOff = null;
+      function destroyHorizontalPin() {
+        cancelAnimationFrame(stripRAF);
+        if (stripOff) { stripOff(); stripOff = null; }
+        const w = document.getElementById('layar-pin-wrapper'), t = document.getElementById('film-grid');
+        const sc = document.getElementById('layar-kriya'); if (sc) sc.style.height = ''; if (w) w.style.marginBottom = '';
+        if (t) t.style.transform = '';
+      }
+
+      function renderFilmGrid() {
+        const grid = document.getElementById('film-grid');
+        const countEl = document.getElementById('reel-count-indicator');
+        if (!grid) return;
+        destroyHorizontalPin();
+        const list = activeFilmCategory === 'Semua' ? FILMS : FILMS.filter((f) => f.category === activeFilmCategory);
+        if (countEl) countEl.textContent = `${String(list.length).padStart(2, '0')} Episode`;
+        grid.className = 'mode-strip';
+        grid.innerHTML = list.map((film, i) => {
+          const realIndex = FILMS.findIndex((f) => f.id === film.id);
+          const aspectCls = i % 2 === 1 ? 'aspect-[4/3]' : 'aspect-[16/10]';
+          return `
+            <article class="film-plate group glow flex flex-col">
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-ash mb-2.5">
+                <span class="scramble-hover" data-text="${escapeHTML(film.code)}">${escapeHTML(film.code)}</span>
+                <span class="tabular-nums">${escapeHTML(film.category)} · ${escapeHTML(film.duration)}</span>
+              </div>
+              <button type="button" data-open-film="${realIndex}" data-cursor="TONTON" class="relative block w-full overflow-hidden bg-charcoal border hairline-dark ${aspectCls} text-left">
+                <img src="${escapeHTML(film.img)}" alt="${escapeHTML(film.title)}" loading="lazy" draggable="false"
+                  onerror="this.onerror=null;this.src='https://placehold.co/960x600/1A1815/ECE7DD?text=${encodeURIComponent(film.code)}';"
+                  class="w-full h-full object-cover scale-105 group-hover:scale-110" />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                  <span class="px-2.5 py-1 bg-obsidian/75 border border-limestone/20 font-mono text-[9px] uppercase tracking-[0.14em] text-limestone/90">Putar Pratinjau ▸</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-kiln opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                </div>
+              </button>
+              <div class="mt-4 flex flex-col flex-1 justify-between border-b hairline-dark pb-4">
+                <div>
+                  <h3 class="font-serif text-2xl sm:text-3xl text-limestone group-hover:text-kiln transition-colors leading-snug">
+                    <button type="button" data-open-film="${realIndex}" class="text-left">${escapeHTML(film.title)}</button>
+                  </h3>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-ash mt-1.5">${escapeHTML(film.artisan)}</p>
+                </div>
+                <p class="mt-2.5 text-[13.5px] text-limestone/70 leading-relaxed line-clamp-2">${escapeHTML(film.synopsis)}</p>
+              </div>
+            </article>`;
+        }).join('');
+        grid.querySelectorAll('[data-open-film]').forEach((el) => {
+          el.addEventListener('click', () => openScreening(parseInt(el.getAttribute('data-open-film'), 10)));
+        });
+
+        // Strip horizontal: wrapper sticky + geser track sesuai progres scroll (semua ukuran layar)
+        const sec = document.getElementById('layar-kriya'), wrap = document.getElementById('layar-pin-wrapper');
+        const vp = document.getElementById('film-strip-viewport'), bar = document.getElementById('reel-progress-bar');
+        const tc = document.getElementById('reel-scroll-timecode');
+        const totalSec = list.reduce((a, f) => a + f.durationSec, 0);
+        let maxX = 0, cur = 0, vel = 0, lastSec = -1;
+        const measure = () => {
+          const m = Math.max(0, grid.scrollWidth - vp.clientWidth);
+          sec.style.height = (wrap.offsetHeight + m) + 'px';
+          if (Math.abs(m - maxX) < 2) return;
+          maxX = m;
+          if (window.ScrollTrigger) ScrollTrigger.refresh();
+        };
+        const tick = () => {
+          stripRAF = requestAnimationFrame(tick);
+          const target = maxX ? Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / maxX)) : 0;
+          const prev = cur;
+          cur += (target - cur) * (prefersReducedMotion ? 1 : 0.12);
+          if (Math.abs(target - cur) < 0.0004) cur = target;
+          vel += ((cur - prev) * maxX - vel) * 0.2;
+          if (cur === prev && Math.abs(vel) < 0.02 && lastSec >= 0) return;
+          const skew = prefersReducedMotion ? 0 : Math.max(-4, Math.min(4, -vel * 0.1));
+          grid.style.transform = `translate3d(${(-cur * maxX).toFixed(1)}px,0,0) skewX(${skew.toFixed(2)}deg)`;
+          if (bar) bar.style.width = `${cur * 100}%`;
+          const secNow = Math.round(totalSec * cur);
+          if (tc && secNow !== lastSec) tc.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-kiln rec-dot"></span> REEL ${formatTime(secNow)} / ${formatTime(totalSec)}`;
+          lastSec = secNow;
+        };
+        const ro = new ResizeObserver(measure);
+        ro.observe(vp); ro.observe(grid); ro.observe(wrap);
+        measure(); tick();
+        stripOff = () => ro.disconnect();
+      }
+
+      // Simulasi Player di Ruang Pemutaran
+      let screeningInterval = null;
+      let screeningPlaying = true;
+      let screeningSec = 0;
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function openScreening(index) {
+        const modal = document.getElementById('screening-modal');
+        if (!modal || !FILMS[index]) return;
+        currentFilmIndex = index;
+        const film = FILMS[index];
+
+        document.getElementById('screening-code').textContent = film.code;
+        document.getElementById('screening-category').textContent = film.category;
+        document.getElementById('screening-title').textContent = film.title;
+        document.getElementById('screening-artisan').textContent = film.artisan;
+        document.getElementById('screening-synopsis').textContent = film.synopsis;
+        document.getElementById('screening-duration').textContent = film.duration;
+        document.getElementById('screening-location').textContent = film.location;
+        document.getElementById('screening-caption').textContent = film.caption;
+
+        const img = document.getElementById('screening-img');
+        img.src = film.img;
+        img.alt = film.title;
+        img.onerror = function () {
+          this.onerror = null;
+          this.src = `https://placehold.co/1280x720/11100E/ECE7DD?text=${encodeURIComponent(film.title)}`;
+        };
+
+        screeningSec = 0;
+        screeningPlaying = true;
+        img.classList.remove('screening-paused');
+        document.getElementById('screening-play-toggle').textContent = 'Jeda';
+        updateScreeningClock(film.durationSec);
+
+        clearInterval(screeningInterval);
+        screeningInterval = setInterval(() => {
+          if (!screeningPlaying) return;
+          screeningSec = (screeningSec + 1) % film.durationSec;
+          updateScreeningClock(film.durationSec);
+        }, 1000);
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        lockPageScroll(true);
+        playStoneTick('E1');
+      }
+
+      function updateScreeningClock(total) {
+        const pct = Math.min((screeningSec / total) * 100, 100);
+        document.getElementById('screening-progress').style.width = pct + '%';
+        document.getElementById('screening-time').textContent = `${formatTime(screeningSec)} / ${formatTime(total)}`;
+      }
+
+      function closeScreening() {
+        const modal = document.getElementById('screening-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        clearInterval(screeningInterval);
+        lockPageScroll(false);
+      }
+
+      /* ------------------------------------------------------------------
+         12. MODAL GABUNG & SALIN FORMAT WHATSAPP
+      ------------------------------------------------------------------ */
+      function openJoinModal(track = 'video') {
+        const modal = document.getElementById('join-modal');
+        document.getElementById('join-form').classList.remove('hidden');
+        document.getElementById('join-success').classList.add('hidden');
+        setJoinTrack(track);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        lockPageScroll(true);
+        playStoneTick('A1');
+      }
+
+      function setJoinTrack(track) {
+        document.getElementById('join-type').value = track;
+        document.querySelectorAll('.join-tab-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-join-tab') === track;
+          btn.classList.toggle('bg-kiln', active);
+          btn.classList.toggle('text-limestone', active);
+          btn.classList.toggle('bg-transparent', !active);
+          btn.classList.toggle('text-ash', !active);
+        });
+      }
+
+      function closeJoinModal() {
+        const modal = document.getElementById('join-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        lockPageScroll(false);
+      }
+
+      function copyIntroTemplate() {
+        const text =
+          'Halo UNGKAI (Hafiz, Sa\'id, Riady)!\n' +
+          'Saya ingin bergabung di komunitas UMKM Nang Gagah, Kebanggaan Amuntai:\n' +
+          '- Nama:\n' +
+          '- Nama UMKM/Usaha:\n' +
+          '- Bidang Usaha/Kriya:\n' +
+          '- Kecamatan/Kota:\n' +
+          '- Minat: Video Profil & Promosi';
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const done = (ok) => showToast(ok ? 'Format perkenalan tersalin' : 'Gagal menyalin, salin manual');
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(textarea);
+        if (!ok && navigator.clipboard) navigator.clipboard.writeText(text).then(() => done(true), () => done(false));
+        else done(ok);
+      }
+
+      /* ------------------------------------------------------------------
+         13. STARTUP & EVENT LISTENER
+      ------------------------------------------------------------------ */
+      window.addEventListener('DOMContentLoaded', () => {
+        initPreloader();
+        initClock();
+        initLenisAndGSAP();
+        initObserversAndSpy();
+        initAccordion();
+        renderFilmFilters();
+        renderFilmGrid();
+        initMicroInteractions();
+
+        window.addEventListener('resize', () => { if (window.ScrollTrigger) { clearTimeout(window.__rz); window.__rz = setTimeout(() => ScrollTrigger.refresh(), 220); } });
+
+        // Tombol suara
+        document.getElementById('sound-toggle').addEventListener('click', toggleSound);
+
+        // Navigasi mobile
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        mobileBtn.addEventListener('click', () => {
+          mobileMenu.classList.remove('hidden');
+          mobileMenu.classList.add('flex');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+          lockPageScroll(true);
+        });
+        const closeMobile = () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenu.classList.remove('flex');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          lockPageScroll(false);
+        };
+        document.getElementById('mobile-menu-close').addEventListener('click', closeMobile);
+        document.querySelectorAll('.mobile-nav-link').forEach((a) => a.addEventListener('click', closeMobile));
+
+        // Screening Room
+        document.getElementById('close-screening-btn').addEventListener('click', closeScreening);
+        document.getElementById('screening-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'screening-modal') closeScreening();
+        });
+        document.getElementById('screening-play-toggle').addEventListener('click', (e) => {
+          screeningPlaying = !screeningPlaying;
+          e.target.textContent = screeningPlaying ? 'Jeda' : 'Putar';
+          document.getElementById('screening-img').classList.toggle('screening-paused', !screeningPlaying);
+        });
+        document.getElementById('prev-film-btn').addEventListener('click', () => {
+          openScreening((currentFilmIndex - 1 + FILMS.length) % FILMS.length);
+        });
+        document.getElementById('next-film-btn').addEventListener('click', () => {
+          openScreening((currentFilmIndex + 1) % FILMS.length);
+        });
+        document.getElementById('screening-request-btn').addEventListener('click', () => {
+          closeScreening();
+          openJoinModal('video');
+        });
+
+        // Modal Gabung
+        document.querySelectorAll('[data-open-join]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            closeMobile();
+            openJoinModal(btn.getAttribute('data-open-join'));
+          });
+        });
+        document.querySelectorAll('.join-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setJoinTrack(btn.getAttribute('data-join-tab')));
+        });
+        document.getElementById('close-join-btn').addEventListener('click', closeJoinModal);
+        document.getElementById('join-reset-btn').addEventListener('click', closeJoinModal);
+        document.getElementById('join-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'join-modal') closeJoinModal();
+        });
+        document.getElementById('join-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const apiUrl = window.UNGKAI_API_URL || '';
+          if (!apiUrl) { showToast('URL Apps Script belum dipasang.'); return; }
+          const btn = document.getElementById('join-submit-btn');
+          const oldLabel = btn ? btn.textContent : 'Kirim Pengajuan';
+          if (btn) { btn.disabled = true; btn.textContent = 'Mengirim...'; }
+          const val = (id) => document.getElementById(id).value.trim();
+          try {
+            const res = await fetch(apiUrl, {
+              method: 'POST', credentials: 'omit',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'join', tipe: document.getElementById('join-type').value,
+                nama: val('j-name'), usaha: val('j-brand'), bidang: val('j-craft'),
+                kontak: val('j-contact'), catatan: val('j-note'),
+                website: document.getElementById('j-hp').value,
+              }),
+            });
+            const j = await res.json();
+            if (!j.ok) throw new Error(j.error || 'Gagal mengirim pengajuan.');
+            document.getElementById('join-ticket').textContent = j.ticket || 'TERKIRIM';
+            document.getElementById('join-form').classList.add('hidden');
+            document.getElementById('join-success').classList.remove('hidden');
+            e.target.reset();
+            playStoneTick('G2');
+          } catch (err) {
+            showToast(err.message && err.message.length < 80 ? err.message : 'Koneksi gagal, coba lagi.');
+          } finally {
+            if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+          }
+        });
+
+        document.getElementById('copy-template-btn').addEventListener('click', copyIntroTemplate);
+
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeScreening();
+            closeJoinModal();
+            closeMobile();
+          }
+        });
+
+        // Refresh ScrollTrigger setelah webfont siap
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            if (window.ScrollTrigger) ScrollTrigger.refresh();
+          });
+        }
+      });
+    })();
+  </script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,wght@0,400;1,400&family=Syne:wght@600&display=swap" rel="stylesheet">
+<div id="themes" role="group" aria-label="Gaya tampilan"></div>
+<script>
+(() => {
+  const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wrap = document.getElementById('layar-pin-wrapper');
+  if (wrap) {
+    const cta = wrap.lastElementChild, sec = wrap.closest('section');
+    const holder = document.createElement('div');
+    holder.className = 'bg-basalt text-limestone pt-10 pb-14 sm:pb-20';
+    cta.classList.remove('mt-14', 'sm:mt-16'); holder.append(cta); sec.after(holder);
+  }
+  const box = document.getElementById('themes');
+  const list = [['tanah','#C25937','Tanah'],['rawa','#B08622','Rawa'],['sungai','#0E8F96','Sungai'],['sasirangan','#D64370','Sasirangan']];
+  const set = (t) => {
+    root.dataset.theme = t;
+    try { localStorage.setItem('ungkai_tema', t); } catch (e) {}
+    [...box.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+    document.fonts.ready.then(() => window.ScrollTrigger && ScrollTrigger.refresh());
+  };
+  list.forEach(([t, c, n]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.t = t; b.style.background = c; b.title = n; b.setAttribute('aria-label', 'Gaya ' + n);
+    b.onclick = (e) => {
+      if (!document.startViewTransition || calm) return set(t);
+      const x = e.clientX, y = e.clientY;
+      document.startViewTransition(() => set(t)).ready.then(() => root.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(150vmax at ${x}px ${y}px)`] },
+        { duration: 800, easing: 'cubic-bezier(.7,0,.2,1)', pseudoElement: '::view-transition-new(root)' }));
+    };
+    box.append(b);
+  });
+  let saved; try { saved = localStorage.getItem('ungkai_tema'); } catch (e) {}
+  set(list.some(l => l[0] === saved) ? saved : 'tanah');
+  if (calm) return;
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('words-in'); io.unobserve(e.target); } }), { threshold: .3 });
+  document.querySelectorAll('main h2:not(#manifesto-scrub-text), footer h2').forEach(h => {
+    let i = 0;
+    [...h.childNodes].forEach(n => {
+      const parts = n.nodeType === 3 ? n.textContent.split(/(\s+)/) : [n];
+      if (n.nodeName === 'BR') return;
+      const mark = document.createTextNode(''); n.before(mark);
+      const out = parts.map(p => {
+        if (typeof p === 'string' && !p.trim()) return p;
+        const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i++); s.append(p); return s;
+      });
+      if (n.nodeType === 3) n.remove();
+      mark.replaceWith(...out);
+    });
+    io.observe(h);
+  });
+
+  document.querySelectorAll('.founder-card, .accordion-item, #meja-temu details').forEach(el => el.classList.add('glow'));
+  addEventListener('pointermove', e => {
+    const g = e.target.closest?.('.glow'); if (!g) return;
+    const r = g.getBoundingClientRect(); g.style.setProperty('--x', e.clientX - r.left + 'px'); g.style.setProperty('--y', e.clientY - r.top + 'px');
+  }, { passive: true });
+  addEventListener('pointerdown', e => {
+    const d = document.createElement('i'); d.className = 'ripple'; d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px';
+    document.body.append(d); setTimeout(() => d.remove(), 600);
+  });
+
+  addEventListener('load', () => {
+    if (!window.gsap || !window.ScrollTrigger) return;
+    ['#manifesto', '#meja-temu'].forEach(id => gsap.fromTo(id,
+      { clipPath: 'inset(0% 6% 0% 6% round 48px)' },
+      { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: id, start: 'top bottom', end: 'top 20%', scrub: .5 } }));
+    ScrollTrigger.sort(); ScrollTrigger.refresh();
+  });
+
+  // Anyaman interaktif di hero
+  const hero = document.getElementById('hero-section'), cv = document.createElement('canvas');
+  cv.id = 'weave'; cv.setAttribute('aria-hidden', 'true'); hero.prepend(cv);
+  const g = cv.getContext('2d'); let W, H, mx = -999, my = -999, on = true;
+  const size = () => { const d = Math.min(devicePixelRatio, 2); W = hero.clientWidth; H = hero.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); };
+  new ResizeObserver(size).observe(hero);
+  new IntersectionObserver(e => on = e[0].isIntersecting).observe(hero);
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  hero.addEventListener('pointerleave', () => mx = my = -999);
+  const draw = (t) => {
+    requestAnimationFrame(draw); if (!on) return;
+    g.clearRect(0, 0, W, H);
+    g.strokeStyle = `rgb(${getComputedStyle(root).getPropertyValue('--c-kiln').trim().split(' ').join(',')})`;
+    g.globalAlpha = .2;
+    for (const vert of [false, true]) {
+      const len = vert ? H : W, span = vert ? W : H, gap = Math.max(44, span / 16);
+      for (let a = gap / 2; a < span; a += gap) {
+        g.beginPath();
+        for (let b = 0; b <= len + 24; b += 24) {
+          const x = vert ? a : b, y = vert ? b : a;
+          const pull = Math.max(0, 1 - Math.hypot(x - mx, y - my) / 180) * 28;
+          const o = Math.sin(b * .012 + a + t * .0008) * 5 + pull;
+          g.lineTo(x + (vert ? o : 0), y + (vert ? 0 : o));
+        }
+        g.stroke();
+      }
+    }
+  };
+  requestAnimationFrame(draw);
+})();
+</script>
+<script>document.addEventListener('toggle', () => setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 500), true);</script>
+<script>
+(() => {
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwqjydT3YNFiaadjgk2K6g-FaLSGZn_Pr5qNVW6yY4yZEqFpcu6IfPYBt_78S-RMt_0Kw/exec'; // URL Web App Apps Script (berakhiran /exec)
+  window.UNGKAI_API_URL = API_URL;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+  const list = $('mt-list'), form = $('mt-form'), stat = $('mt-status');
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} };
+  const cid = store('ungkai_cid') || (() => { const v = Math.random().toString(36).slice(2) + Date.now().toString(36); store('ungkai_cid', v); return v; })();
+  const liked = new Set(JSON.parse(store('ungkai_liked') || '[]'));
+  const demo = !API_URL;
+  let items = [], newId = null, openReply = null, lastPost = 0;
+  const day = 864e5, iso = (d) => new Date(Date.now() - d).toISOString();
+  const seed = [
+    { id: 'd1', parent: '', nama: 'Rina', isi: 'Bagaimana cara mengajukan video profil?', waktu: iso(2 * day), suka: 3 },
+    { id: 'd2', parent: 'd1', nama: 'Pengurus UNGKAI', isi: 'Tekan tombol “Ajukan Video Profil”, lalu isi formulirnya.', waktu: iso(2 * day - 36e5), suka: 1, admin: true },
+    { id: 'd3', parent: '', nama: 'Budi', isi: 'Produk anyaman apa yang cocok untuk anak muda?', waktu: iso(5 * 36e5), suka: 0 }];
+  const h = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const hue = (n) => { let x = 0; for (const c of n) x = (x * 31 + c.charCodeAt(0)) % 360; return x; };
+  const ago = (t) => {
+    const m = Math.max(0, (Date.now() - new Date(t)) / 6e4);
+    if (m < 1) return 'baru saja'; if (m < 60) return Math.floor(m) + ' menit lalu';
+    if (m < 1440) return Math.floor(m / 60) + ' jam lalu'; if (m < 43200) return Math.floor(m / 1440) + ' hari lalu';
+    return new Date(t).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+  };
+  const say = (el, t) => { el.textContent = t; };
+  const post = async (body) => {
+    if (demo) {
+      await new Promise((r) => setTimeout(r, 450));
+      return body.action === 'add' ? { ok: true, item: { id: 't' + Date.now(), parent: body.parent || '', nama: body.nama, isi: body.isi, waktu: new Date().toISOString(), suka: 0 } } : { ok: true };
+    }
+    const r = await fetch(API_URL, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...body, cid }) });
+    return r.json();
+  };
+  const submit = async (parent, nama, isi, btn, msg, hp) => {
+    nama = nama.trim(); isi = isi.trim();
+    if (!nama || isi.length < 3) return say(msg, 'Isi nama dan pesan (minimal 3 karakter).');
+    if (Date.now() - lastPost < 15000) return say(msg, 'Tunggu sebentar sebelum mengirim lagi.');
+    btn.disabled = true; say(msg, 'Mengirim…');
+    try {
+      const r = await post({ action: 'add', parent, nama, isi, website: hp || '' });
+      if (!r.ok) throw new Error(r.error);
+      lastPost = Date.now(); store('ungkai_nama', nama);
+      items.push(r.pending ? { ...r.item, pending: true } : r.item); newId = r.item.id; openReply = null; say(msg, ''); render();
+      say(stat, r.pending ? 'Terkirim! Pesan tampil ke publik setelah ditinjau pengurus.' : '');
+      return true;
+    } catch (e) { say(msg, e.message && e.message.length < 70 ? e.message : 'Gagal mengirim. Coba lagi.'); }
+    finally { btn.disabled = false; }
+  };
+  const replyBox = (pid) => {
+    const f = h('form', 'mt-box mt-3 mt-reply-form'); f.style.marginTop = '12px';
+    const n = h('input', 'mt-in'); n.maxLength = 40; n.placeholder = 'Nama Anda'; n.value = store('ungkai_nama') || ''; n.required = true;
+    const t = h('textarea', 'mt-in'); t.rows = 2; t.maxLength = 500; t.placeholder = 'Tulis balasan...'; t.required = true;
+    const row = h('div', 'flex items-center gap-3'); const m = h('span', 'text-[13px] text-kilnDeep flex-1'); const b = h('button', 'mt-btn', 'Balas'); b.type = 'submit';
+    row.append(m, b); f.append(n, t, row);
+    f.onsubmit = (e) => { e.preventDefault(); submit(pid, n.value, t.value, b, m); };
+    setTimeout(() => t.focus(), 30);
+    return f;
+  };
+  const card = (it, kid) => {
+    const c = h('article', 'mt-card' + (kid ? ' mt-reply' : '') + (it.id === newId && !calm ? ' mt-new' : ''));
+    const top = h('div', 'flex items-center gap-3');
+    const av = h('span', 'mt-av', (it.nama.trim()[0] || '?').toUpperCase());
+    av.style.background = it.admin ? 'rgb(var(--c-kilnDeep))' : `hsl(${hue(it.nama)} 42% 36%)`;
+    const who = h('div'); const nm = h('b', 'text-[15px]', it.nama);
+    if (it.admin) nm.append(h('span', 'mt-badge', 'Pengurus'));
+    if (it.pending) nm.append(h('span', 'mt-badge', 'Menunggu'));
+    who.append(nm, h('div', 'font-mono text-[11px] text-clay', ago(it.waktu)));
+    top.append(av, who);
+    const body = h('p', 'mt-2.5 text-[15px] leading-relaxed whitespace-pre-wrap break-words', it.isi);
+    const act = h('div', 'flex gap-5 mt-1');
+    const lk = h('button', 'mt-act', `♥ ${it.suka || 0}`); lk.type = 'button'; lk.disabled = liked.has(it.id) || !!it.pending;
+    lk.onclick = () => { it.suka = (it.suka || 0) + 1; liked.add(it.id); store('ungkai_liked', JSON.stringify([...liked])); lk.disabled = true; lk.textContent = `♥ ${it.suka}`; post({ action: 'like', id: it.id }).catch(() => {}); };
+    act.append(lk);
+    if (!kid) { const rp = h('button', 'mt-act', openReply === it.id ? 'Tutup' : 'Balas'); rp.type = 'button'; rp.onclick = () => { openReply = openReply === it.id ? null : it.id; render(); }; act.append(rp); }
+    c.append(top, body, act);
+    return c;
+  };
+  const render = () => {
+    list.textContent = '';
+    const roots = items.filter((i) => !i.parent).sort((a, b) => new Date(b.waktu) - new Date(a.waktu));
+    $('mt-count').textContent = `${items.length} pesan`;
+    if (!roots.length) return list.append(h('p', 'py-8 text-center text-clay', 'Belum ada pertanyaan. Jadilah yang pertama!'));
+    roots.forEach((r) => {
+      const c = card(r, false);
+      items.filter((k) => k.parent === r.id).sort((a, b) => new Date(a.waktu) - new Date(b.waktu)).forEach((k) => c.append(card(k, true)));
+      if (openReply === r.id) c.append(replyBox(r.id));
+      list.append(c);
+    });
+    newId = null;
+    if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 100);
+  };
+  const load = async () => {
+    list.textContent = ''; for (let i = 0; i < 3; i++) list.append(h('div', 'mt-sk'));
+    try {
+      if (demo) { await new Promise((r) => setTimeout(r, 500)); items = seed.map((x) => ({ ...x })); }
+      else {
+        const j = await (await fetch(API_URL + '?action=list', { credentials: 'omit' })).json();
+        if (!j.ok) throw new Error(j.error || 'Gagal memuat.');
+        const un = (t) => String(t).replace(/^'(?=[=+\-@\t\r])/, '');
+        items = (j.data || []).map((x) => ({ ...x, nama: un(x.nama), isi: un(x.isi) }));
+      }
+      render();
+    } catch (e) {
+      list.textContent = ''; const b = h('button', 'mt-btn', 'Muat ulang'); b.type = 'button'; b.onclick = load;
+      list.append(h('p', 'py-6 text-clay', 'Forum belum bisa dimuat.'), b);
+    }
+  };
+  if (demo) $('mt-demo').hidden = false;
+  form.nama.value = store('ungkai_nama') || '';
+  form.isi.addEventListener('input', () => { $('mt-cc').textContent = `${form.isi.value.length} / 500`; });
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const ok = await submit('', form.nama.value, form.isi.value, form.querySelector('.mt-btn'), stat, form.website.value);
+    if (ok) { form.isi.value = ''; $('mt-cc').textContent = '0 / 500'; }
+  };
+  load();
+  setTimeout(() => document.querySelectorAll('.w').forEach(w => w.parentElement.classList.add('words-in')), 4000);
+  addEventListener('load', () => {
+    if (!window.gsap || !window.ScrollTrigger || calm) return;
+    gsap.matchMedia().add('(max-width: 1023px)', () => {
+      gsap.fromTo('#hero-aperture-frame', { scale: .9, clipPath: 'inset(0% 6% 0% 6% round 16px)' }, { scale: 1, clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '#hero-aperture-stage', start: 'top 90%', end: 'center 50%', scrub: .5 } });
+      gsap.fromTo('#footer-wordmark-el', { yPercent: 30, opacity: .3 }, { yPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '#footer-wordmark-el', start: 'top 100%', end: 'top 70%', scrub: .5 } });
+    });
+  });
+})();
+</script>
+</body>
+</html>
