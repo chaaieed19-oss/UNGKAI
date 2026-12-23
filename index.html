@@ -2500,6 +2500,7 @@ button:active:not(:disabled){scale:.97}
         initAccordion();
         renderFilmFilters();
         renderFilmGrid();
+        document.querySelector('#hero-aperture-frame [data-open-film]').addEventListener('click', () => openScreening(0));
         initMicroInteractions();
 
         window.addEventListener('resize', () => { if (window.ScrollTrigger) { clearTimeout(window.__rz); window.__rz = setTimeout(() => ScrollTrigger.refresh(), 220); } });
